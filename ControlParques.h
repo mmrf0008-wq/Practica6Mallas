@@ -12,6 +12,7 @@
 #include "Parque.h"
 #include "ThashArbol.h"
 #include "CajaNido.h"
+#include "MallaRegular.h"
 
 using namespace std;
 class ControlParques {
@@ -21,6 +22,7 @@ private:
     ThashArbol  arboles; //la clave es assetNum
     std::multimap<string, Arbol*> treeName; //clave nombre comun
     vector<CajaNido> nidos;
+    MallaRegular<Arbol*> grid;
 
 public:
     ControlParques(const string &nomFichEspecies, const string &nomFichParques, const string &nomFiceroArbol, const string &nomFicheroNido, double factorCarga);    //Hay que cargar los ficheros aqui
@@ -69,6 +71,9 @@ public:
 
     void redispersar(unsigned int tam);
 
+    //Práctica de Mallas
+    Arbol* buscarArbolCercano(CajaNido caja, float distancia);
+    vector<Arbol*> buscarArbolesRadio(float radio);
 };
 
 

@@ -3,4 +3,6 @@ project(Practica6Mallas)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(Practica6Mallas main.cpp)
+add_executable(Practica6Mallas main.cpp
+        MallaRegular.h
+        Casilla.h)
