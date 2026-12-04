@@ -18,11 +18,14 @@ class Casilla {
 public:
     friend class MallaRegular<T>;
     Casilla(): puntos() {}
-    void insertar(const T &dato) { puntos.push_back(dato); }
+    void insertar(const T &dato) {
+        puntos.push_back(dato);
+    }
     T *buscar(const T &dato);
     bool borrar(const T &dato);
 
 };
+
 template<typename T>
 T *Casilla<T>::buscar(const T& dato){
     typename list<T>::iterator it;
