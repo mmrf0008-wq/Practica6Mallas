@@ -17,7 +17,7 @@ const string RUTA_ARBOLES = "./data/arboladoMadrid.csv";
 const string RUTA_CAJAS_NIDO = "./data/cajas-nido.csv";
 
 void mostrarCoordenadas(const UTM &coord) {
-    cout << fixed << setprecision(3) << "(" << coord.getX() << ", " << coord.getY() << ")"
+    cout << fixed << setprecision(3) << "(" << coord.getx() << ", " << coord.gety() << ")"
             << defaultfloat << setprecision(6);
 }
 
@@ -25,18 +25,18 @@ void mostrarCoordenadas(const UTM &coord) {
  * @brief Muestra el antes y el después de los 10 primeros árboles de crecimientoEspecie()
  * @param antes copia de los árboles con sus datos antes del cambio
  */
-void mostrarCrecimiento(ControlParques &control, const string &nbreComun, const vector<Arbol> &antes) {
+/*void mostrarCrecimiento(ControlParques &control, const string &nbreComun, const vector<Arbol> &antes) {
     cout << "\t" << nbreComun << ": " << antes.size() << " ejemplares actualizados" << endl;
     cout << fixed << setprecision(2);
     for (size_t i = 0; i < antes.size() && i < 10; ++i) {
         Arbol viejo = antes[i];
-        Arbol *nuevo = control.buscarArbol(viejo.getAssetnum());
-        cout << "\t\t" << viejo.getAssetnum()
-                << "   altura: " << viejo.getAltura() << " -> " << nuevo->getAltura()
+        Arbol *nuevo = control.buscarArbol(viejo.getAssetNum());
+        cout << "\t\t" << viejo.getAssetNum()
+                << "   altura: " << viejo.get_altura() << " -> " << nuevo->get_altura()
                 << "   perímetro: " << viejo.getPerimetro() << " -> " << nuevo->getPerimetro() << endl;
     }
     cout << defaultfloat << setprecision(6);
-}
+}*/
 
 int main() {
 #ifdef _WIN32
@@ -59,9 +59,10 @@ int main() {
             vector<Arbol *> arbolesConCaja = control.arbolesCajaDistrito(DISTRITO);
             cout << "\tÁrboles encontrados: " << arbolesConCaja.size() << endl;
             for (Arbol *arbol: arbolesConCaja) {
-                cout << "\t" << arbol->getAssetnum() << " - " << arbol->getNbreComun()
-                        << " - " << arbol->getnbredistrito() << endl;
+                cout << "\t" << arbol->getAssetNum() << " - " << arbol->getNombreComun()
+                        << " - " << arbol->getNombreDistrito() << endl;
             }
+            /*
 
             cout << "\nAPARTADO 2: CAJAS NIDO ASOCIADAS A UN ÁRBOL\n";
             unsigned int cajasEnArbol = control.contarCajasEnArbol();
@@ -74,7 +75,7 @@ int main() {
             for (CajaNido *caja: cajasDistrito) {
                 cout << "\tCaja " << control.idCajaNido(caja) << ": ";
                 if (caja->estaEnArbol()) {
-                    cout << "asociada al árbol " << caja->getArbol()->getAssetnum() << endl;
+                    cout << "asociada al árbol " << caja->getArbol()->getAssetNum() << endl;
                 } else {
                     cout << "sin asociar" << endl;
                 }
@@ -95,7 +96,7 @@ int main() {
                 if (caja->estaEnArbol()) {
                     Arbol *arbol = caja->getArbol();
                     double distancia2 = caja->getCoord().distancia2(arbol->getCoord());
-                    cout << "\t" << "identificador del árbol: " << arbol->getAssetnum() << endl;
+                    cout << "\t" << "identificador del árbol: " << arbol->getAssetNum() << endl;
                     cout << "\t" << "coordenadas del árbol: ";
                     mostrarCoordenadas(arbol->getCoord());
                     cout << endl;
@@ -113,7 +114,7 @@ int main() {
             vector<Parque *> parquesConCaja = control.parquesConCajaNido();
             cout << "\tParques encontrados: " << parquesConCaja.size() << endl;
             for (Parque *pq: parquesConCaja) {
-                cout << "\t" << pq->get_cod_parque() << " - " << pq->get_nbre_parque() << endl;
+                cout << "\t" << pq->get_cod_parque() << " - " << pq->getNombreParque() << endl;
             }
         }
 
@@ -125,8 +126,8 @@ int main() {
             std::vector<Arbol *> arbolesRadio = control.buscarArbolesRadio(arbolCentro, 50);
             std::cout << "\t Árboles en el radio: " << to_string(arbolesRadio.size()) << std::endl;
             for (int i = 0; i < 10 && i < arbolesRadio.size(); ++i) {
-                cout << "\t" << arbolesRadio[i]->getAssetnum() << " - " << arbolesRadio[i]->getNbreComun()
-                        << " - " << arbolesRadio[i]->getnbredistrito() << endl;
+                cout << "\t" << arbolesRadio[i]->getAssetNum() << " - " << arbolesRadio[i]->getNombreComun()
+                        << " - " << arbolesRadio[i]->getNombreDistrito() << endl;
             }
 
             std::cout << "\nAPARTADO 2: BUSCAR POR ID" << std::endl;
@@ -135,10 +136,10 @@ int main() {
             for (std::string id: ids) {
                 Arbol *arbol = control.buscarArbol(id);
                 buscados.emplace_back(*arbol);
-                cout << "\t" << arbol->getAssetnum() << " - " << arbol->getNbreComun()
-                        << " - " << arbol->getnbredistrito() << endl;
-                cout << "\t\tParque: " << arbol->getParque()->get_nbre_parque() << endl;
-                cout << "\t\tEspecie: " << arbol->getNbreComun() << endl;
+                cout << "\t" << arbol->getAssetNum() << " - " << arbol->getNombreComun()
+                        << " - " << arbol->getNombreDistrito() << endl;
+                cout << "\t\tParque: " << arbol->getParque()->getNombreParque() << endl;
+                cout << "\t\tEspecie: " << arbol->getNombreComun() << endl;
             }
 
             std::cout << "\nAPARTADO 3: BORRAR ÁRBOLES QUEMADOS DE PARQUE LABORATORIO DE CULTIVO IN VITRO" << std::endl;
@@ -146,7 +147,7 @@ int main() {
             int totaArboles_antes = control.gettreename().size();
             Parque pq_antes = *control.buscarParque(nombreParque);
             for (auto arb: pq_antes.get_contains()) {
-                control.borrarArbol(arb->getAssetnum());
+                control.borrarArbol(arb->getAssetNum());
             }
             Parque *pq_despues = control.buscarParque(nombreParque);
             std::cout << "\tParque antes: " << pq_antes.get_contains().size() << std::endl;
@@ -173,15 +174,15 @@ int main() {
 
             //Volver a buscarlos depués de insertarlos
             for (Arbol busc: buscados) {
-                Arbol *arbol = control.buscarArbol(busc.getAssetnum());
+                Arbol *arbol = control.buscarArbol(busc.getAssetNum());
                 if (arbol != nullptr) {
                     //Los repoblados tienen cambiado el nobmre del distrito
-                    cout << "\t" << arbol->getAssetnum() << " - " << arbol->getNbreComun()
-                            << " - " << arbol->getnbredistrito() << endl;
-                    cout << "\t\tParque: " << arbol->getParque()->get_nbre_parque() << endl;
-                    cout << "\t\tEspecie: " << arbol->getNbreComun() << endl;
+                    cout << "\t" << arbol->getAssetNum() << " - " << arbol->getNombreComun()
+                            << " - " << arbol->getNombreDistrito() << endl;
+                    cout << "\t\tParque: " << arbol->getParque()->getNombreParque() << endl;
+                    cout << "\t\tEspecie: " << arbol->getNombreComun() << endl;
                 } else {
-                    std::cout << "\t" << busc.getAssetnum() << " no está" << std::endl;
+                    std::cout << "\t" << busc.getAssetNum() << " no está" << std::endl;
                 }
             }
         }
@@ -207,14 +208,14 @@ int main() {
                 cout << "\tNo se ha encontrado el árbol más alto de " << RETIRO << endl;
             } else {
                 vector<Arbol *> alrededor = control.arbolesAlrededor(masAlto, RADIO_MAS_ALTO);
-                cout << "\tÁrbol más alto: " << masAlto->getAssetnum() << " - " << masAlto->getNbreComun()
+                cout << "\tÁrbol más alto: " << masAlto->getAssetNum() << " - " << masAlto->getNombreComun()
                         << " - " << masAlto->getAltura() << " m" << endl;
                 cout << "\tÁrboles a menos de " << RADIO_MAS_ALTO << " m: " << alrededor.size() << endl;
                 cout << "\tEspecies distintas entre ellos: " << control.contarEspeciesArboles(alrededor) << endl;
             }
 
             std::cout << "\nAPARTADO VOLUNTARIO: DIBUJAR LA MALLA EN UNA IMAGEN" << std::endl;
-            control.dibujarMalla();
+            control.dibujarMalla();*/
         }
     } catch (const exception &error) {
         cerr << "\nError: " << error.what() << '\n';
