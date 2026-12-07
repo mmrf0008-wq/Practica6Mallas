@@ -1,72 +1,123 @@
 //
-// Created by Maitena on 2/12/2026.
+// Created by almar on 02/12/2026.
 //
 
-#ifndef MALLAREGULAR_H
-#define MALLAREGULAR_H
+#ifndef PRACTICA6MALLAS_MALLAREGULAR_H
+#define PRACTICA6MALLAS_MALLAREGULAR_H
+#include <vector>
 #include "Casilla.h"
+#include "UTM.h"
+using namespace std;
 
-
-template<typename T>
+template <class T>
 class MallaRegular {
-	float xMin, yMin, xMax, yMax;
-	float tamCasillax, tamCasillaY;
+private:
+    float xMin;     //tamño real global
+    float xMax;
+    float yMin;
+    float yMax;
+    float tamCasillaX; //tam real de cada casilla
+    float tamCasillaY;
+    int nDiv;
 
-	vector<vector<Casilla<T>>> mr;
-
-	Casilla<T> * obtenerCasilla(float x, float y);
+    vector<vector<Casilla<T> > > malla;
+    Casilla<T> *obtenerCasilla(float x, float y);
 public:
-	MallaRegular(float aXMin, float aYMin, float aXMax, float aYMax, int aNDiv );
+    MallaRegular();
+    MallaRegular(float aXMin, float aYMin, float aXMax, float aYMax, int nDiv);
+    MallaRegular(const MallaRegular &orig);
+    ~MallaRegular();
 
-	void insertar(float x, float y, const T&dato);
-	T*buscar (float x, float y , const T&dato);
-	bool borrar(float x , float y, const T&dato);
+    void insertar(float x, float y, const T &dato);
+    vector<T> buscaRadio(float xCentro, float yCentro, float radio = 10);
+    T *buscarMasCercana(float x, float y, float radio = 10);
+    T *buscarCasilla(float x, float y, T &dato);
+    bool borrar(float x, float y, const T &dato);
+    unsigned int maxElementosPorCelda();
+    float promedioElementosPorCelda();
 
-	vector<T>& buscarRadio(float xcentro, float ycentro, float radio=10);
-	T& buscarMasCercana(float x, float y);
-	unsigned maxElementosPorCelda();
-	float promedioElementosPorCelda();
 };
 
 template<typename T>
-MallaRegular<T>::MallaRegular(float aXMin, float aYMin, float aXMax, float aYMax, int aNDiv) {
-	xMax = aXMax; xMin = aXMin; yMax = aYMax; yMin = aYMin;
-
-	tamCasillax = (xMax - xMin) / aNDiv;
-	tamCasillay = (yMax - yMin) / aNDiv;
-
-	mr.insert(mr.begin(), aNDiv, vector<Casilla<T>>(aNDiv));
+Casilla<T> *MallaRegular<T>::obtenerCasilla (float x, float y){
+    int i = (x - xMin) / tamCasillaX;
+    int j = (y - yMin) / tamCasillaY;
+    return &malla[i][j];
 }
 
-template<typename T>
-void MallaRegular<T>::insertar(float x, float y, const T &dato) {
-	Casilla<T> *c = obtenerCasilla(x,y);
-	c->insertar(dato);
+template<class T>
+MallaRegular<T>::MallaRegular() {}
+
+template<class T>
+MallaRegular<T>::MallaRegular(float aXMin, float aYMin, float aXMax, float aYMax, int nDiv): xMin(aXMin),yMin(aYMin),
+                            xMax(aXMax),yMax(aYMax),nDiv(nDiv) {
+
+    tamCasillaX = (xMax - xMin) / nDiv;
+    tamCasillaY = (yMax - yMin) / nDiv;
+    malla.insert(malla.begin(),nDiv,vector<Casilla<T>>(nDiv));
 }
 
-template<typename T>
-T * MallaRegular<T>::buscar(float x, float y, const T &dato) {
-	Casilla<T> * c = obtenerCasilla(x,y);
-	return c->buscar(dato);
-}
+template<class T>
+MallaRegular<T>::~MallaRegular() {}
 
 template<typename T>
+void MallaRegular<T>::insertar(float x, float y, const T& dato){
+    Casilla<T> *casilla = obtenerCasilla(x,y);
+    if (casilla->puntos.size() > 500) {
+        throw out_of_range("[MallaRegular::insertar]: La casilla ya está completa");
+    }
+    casilla->insertar(dato);
+}
+
+template<class T>
+T *MallaRegular<T>::buscarCasilla(float x, float y, T &dato) {
+    Casilla<T> *casilla = obtenerCasilla(x,y);
+    return casilla->buscar(dato);
+}
+
+template<class T>
+unsigned int MallaRegular<T>::maxElementosPorCelda() {
+    int maxElementos = 0;
+
+    for (int i = 0; i < nDiv; i++) {
+        for (int j = 0; j < nDiv; j++) {
+            if (malla[i][j].puntos.size() > maxElementos) {
+                maxElementos = malla[i][j].puntos.size();
+            }
+        }
+    }
+
+    return maxElementos;
+}
+
+template<class T>
+float MallaRegular<T>::promedioElementosPorCelda() {    //Se puede utilizar para comprobar si en cada casilla hay menos de 500 arboles
+    float sumatorio = 0;
+
+    for (int i = xMin; i < nDiv; i++) {
+        for (int j = yMin; j < nDiv; j++) {
+            sumatorio += malla[i][j].puntos.size();
+        }
+    }
+
+    return sumatorio / ( nDiv * nDiv );
+}
+
+template<class T>
 bool MallaRegular<T>::borrar(float x, float y, const T &dato) {
-	Casilla<T> *c = obtenerCasilla(x,y);
-	return c->borrar(dato);
+    Casilla<T> *casilla = obtenerCasilla(x,y);
+    return casilla->borrar(dato);
 }
 
-template<typename T>
-Casilla<T> * MallaRegular<T>::obtenerCasilla(float x, float y) {
-	int i = (x - xMin) / tamCasillax;
-	int j = (y - yMin) /tamCasillaY;
+template<class T>
+MallaRegular<T>::MallaRegular(const MallaRegular &orig): xMin(orig.xMin), xMax(orig.xMax), yMin(orig.yMin), yMax(orig.yMax),
+                        tamCasillaX(orig.tamCasillaX), tamCasillaY(orig.tamCasillaY), nDiv(orig.nDiv), malla(orig.malla) {}
 
-	return &mir[i][j];
+template<class T>
+vector<T> MallaRegular<T>::buscaRadio(float xCentro, float yCentro, float radio) {
+
+
 }
 
-vector<T>& MallaRegular<T>::buscarRadio(float xcentro, float ycentro, float radio=10) {
-	
-}
 
-
-#endif //MALLAREGULAR_H
+#endif //PRACTICA6MALLAS_MALLAREGULAR_H

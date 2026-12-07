@@ -6,6 +6,7 @@
 #define CAJANIDO_H
 #include "UTM.h"
 #include "Arbol.h"
+class ControlParques; //Forward declaration
 
 class CajaNido {
 private:
@@ -14,6 +15,8 @@ private:
     string ubicacion;
     UTM coordenadas;
     Arbol *itsTree;
+    //Practica de Mallas
+    ControlParques control;
 
 public:
     CajaNido();
@@ -37,6 +40,9 @@ public:
     void setArbol(Arbol* a);
     Arbol* getArbol();
     bool estaEnArbol();
+
+    //Practica de Mallas
+    Arbol* buscarArbolCercano(float distancia);
 };
 
 
