@@ -22,7 +22,7 @@ public:
 	T*buscar (float x, float y , const T&dato);
 	bool borrar(float x , float y, const T&dato);
 
-	vector<T> buscarRadio(float xcentro, float ycentro, float radio=10);
+	vector<T>& buscarRadio(float xcentro, float ycentro, float radio=10);
 	T& buscarMasCercana(float x, float y);
 	unsigned maxElementosPorCelda();
 	float promedioElementosPorCelda();
@@ -62,6 +62,10 @@ Casilla<T> * MallaRegular<T>::obtenerCasilla(float x, float y) {
 	int j = (y - yMin) /tamCasillaY;
 
 	return &mir[i][j];
+}
+
+vector<T>& MallaRegular<T>::buscarRadio(float xcentro, float ycentro, float radio=10) {
+	
 }
 
 
