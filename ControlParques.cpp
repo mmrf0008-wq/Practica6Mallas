@@ -505,5 +505,14 @@ void ControlParques::redispersar(unsigned int tam) {
 	this->arboles.redispersar(tam);
 }
 
+/**
+ * llamado por el constructor, encuentra si existe, el arbol mas cernano y asocia los nidos a arboles en caso de que existan
+ * @param caja
+ * @param distancia
+ * @return
+ */
+Arbol * ControlParques::buscarArbolCercano(CajaNido caja, float distancia) {
+}
+
 
 

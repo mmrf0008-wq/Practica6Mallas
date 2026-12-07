@@ -62,3 +62,11 @@ bool CajaNido::estaEnArbol() {
     }
     return false;
 }
+
+/**
+ * @def deveulve el arbol mas cercano siempre y cuando este a menos de distancia de metros
+ * @param distancia valor con el cual restringimos la distancia de arboles
+ * @return
+ */
+Arbol * CajaNido::buscarArbolCercano(float distancia) {
+}

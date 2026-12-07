@@ -5,4 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 
 add_executable(Practica6Mallas main.cpp
         MallaRegular.h
-        Casilla.h)
+        Casilla.h
+        ControlParques.h
+        CajaNido.cpp
+        ControlParques.cpp)

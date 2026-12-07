@@ -24,6 +24,7 @@ private:
     vector<CajaNido> nidos;
     MallaRegular<Arbol*> grid;
 
+
 public:
     ControlParques(const string &nomFichEspecies, const string &nomFichParques, const string &nomFiceroArbol, const string &nomFicheroNido, double factorCarga);    //Hay que cargar los ficheros aqui
     ~ControlParques();
