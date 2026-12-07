@@ -6,7 +6,7 @@
 #define CAJANIDO_H
 #include "UTM.h"
 #include "Arbol.h"
-class ControlParques; //Forward declaration
+#include "ControlParques.h"
 
 class CajaNido {
 private:
@@ -16,7 +16,7 @@ private:
     UTM coordenadas;
     Arbol *itsTree;
     //Practica de Mallas
-    ControlParques control;
+    ControlParques *control;
 
 public:
     CajaNido();

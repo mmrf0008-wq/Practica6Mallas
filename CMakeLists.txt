@@ -8,4 +8,10 @@ add_executable(Practica6Mallas main.cpp
         Casilla.h
         ControlParques.h
         CajaNido.cpp
-        ControlParques.cpp)
+        ControlParques.cpp
+        UTM.cpp
+        ThashArbol.cpp
+        Parque.cpp
+        LectorCSV.cpp
+        Especie.cpp
+        Arbol.cpp)

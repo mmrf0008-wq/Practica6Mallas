@@ -1,3 +1,5 @@
+
+#include <windows.h>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -5,7 +7,6 @@
 #include "MallaRegular.h"
 #include "ControlParques.h"
 #ifdef _WIN32
-#include <windows.h>
 #endif
 
 using namespace std;
@@ -48,7 +49,7 @@ int main() {
             RUTA_ESPECIES,
             RUTA_PARQUES,
             RUTA_ARBOLES,
-            RUTA_CAJAS_NIDO);
+            RUTA_CAJAS_NIDO, 0.65);
 
 
         //Ejercicio practica 5
@@ -56,7 +57,7 @@ int main() {
             cout << "\nEJERCICIOS PRÁCTICA 5" << endl;
             cout << "APARTADO 1: ÁRBOLES CON CAJA NIDO EN EL DISTRITO CENTRO\n";
             const string DISTRITO = "CENTRO";
-            vector<Arbol *> arbolesConCaja = control.arbolesCajaDistrito(DISTRITO);
+            set<Arbol *> arbolesConCaja = control.arbolesCajaDistrito(DISTRITO);
             cout << "\tÁrboles encontrados: " << arbolesConCaja.size() << endl;
             for (Arbol *arbol: arbolesConCaja) {
                 cout << "\t" << arbol->getAssetNum() << " - " << arbol->getNombreComun()

@@ -3,18 +3,18 @@
 //
 
 #include "CajaNido.h"
-
 #include "Arbol.h"
 
-CajaNido::CajaNido():distrito(""), barrio(""),ubicacion(""),coordenadas(0,0),itsTree(nullptr) {}
+CajaNido::CajaNido(): coordenadas(0, 0), itsTree(nullptr), control(nullptr) {
+}
 
 CajaNido::CajaNido(const string &distrito,const string &barrio,const string &ubicacion,const UTM &coordenadas,Arbol *itsTree):
-                distrito(distrito),barrio(barrio),ubicacion(ubicacion),coordenadas(coordenadas),itsTree(itsTree) {}
+                distrito(distrito),barrio(barrio),ubicacion(ubicacion),coordenadas(coordenadas),itsTree(itsTree), control(nullptr) {}
 
 CajaNido::CajaNido(const CajaNido &orig):distrito(orig.distrito),barrio(orig.barrio),ubicacion(orig.ubicacion),
-                            coordenadas(orig.coordenadas),itsTree(orig.itsTree) {}
+                            coordenadas(orig.coordenadas),itsTree(orig.itsTree), control(nullptr) {}
 
-CajaNido::~CajaNido() {}
+CajaNido::~CajaNido() { delete control; }
 
 void CajaNido::setDistrito(const string &distrito) {
     this->distrito = distrito;
@@ -69,4 +69,5 @@ bool CajaNido::estaEnArbol() {
  * @return
  */
 Arbol * CajaNido::buscarArbolCercano(float distancia) {
+    return nullptr;
 }

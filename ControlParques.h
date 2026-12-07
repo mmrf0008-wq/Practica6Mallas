@@ -3,7 +3,7 @@
 //
 
 #ifndef PRACTICA2_EEDD_CONTROLPARQUES_H
-#define PRACTICA2_EEDD_CONTROLPARQUESH
+#define PRACTICA2_EEDD_CONTROLPARQUES_H
 #include <list>
 #include <map>
 #include <set>
@@ -11,8 +11,9 @@
 
 #include "Parque.h"
 #include "ThashArbol.h"
-#include "CajaNido.h"
 #include "MallaRegular.h"
+
+class CajaNido;
 
 using namespace std;
 class ControlParques {
@@ -26,7 +27,8 @@ private:
 
 
 public:
-    ControlParques(const string &nomFichEspecies, const string &nomFichParques, const string &nomFiceroArbol, const string &nomFicheroNido, double factorCarga);    //Hay que cargar los ficheros aqui
+    ControlParques(const string &nomFichEspecies, const string &nomFichParques,
+        const string &nomFiceroArbol, const string &nomFicheroNido, double factorCarga);
     ~ControlParques();
 
     Parque *buscarParque(const string &nombre);
@@ -73,8 +75,8 @@ public:
     void redispersar(unsigned int tam);
 
     //Práctica de Mallas
-    Arbol* buscarArbolCercano(CajaNido caja, float distancia);
-    vector<Arbol*> buscarArbolesRadio(float radio);
+    Arbol* buscarArbolCercano(CajaNido &caja, const float &distancia);
+    vector<Arbol*>* buscarArbolesRadio(const float &radio);
 };
 
 

@@ -511,7 +511,12 @@ void ControlParques::redispersar(unsigned int tam) {
  * @param distancia
  * @return
  */
-Arbol * ControlParques::buscarArbolCercano(CajaNido caja, float distancia) {
+Arbol * ControlParques::buscarArbolCercano(CajaNido &caja, const float &distancia) {
+	return nullptr;
+}
+
+vector<Arbol *> * ControlParques::buscarArbolesRadio(const float &radio) {
+	return nullptr;
 }
 
 
