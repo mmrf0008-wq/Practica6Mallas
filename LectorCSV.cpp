@@ -362,7 +362,7 @@ bool  LectorCSV::cargosArbol(ThashArbol & arboles, const std::string &rutaFicher
     return true;
 }
 
-bool LectorCSV::cargarNido(const string &ficheroNido, vector<CajaNido> &nidos) {
+bool LectorCSV::cargarNido(const string &ficheroNido, vector<CajaNido> &nidos, ControlParques *p) {
     filasDescartadas_ = 0;
 
     std::ifstream fichero(ficheroNido);
@@ -397,7 +397,7 @@ bool LectorCSV::cargarNido(const string &ficheroNido, vector<CajaNido> &nidos) {
         ubicacion = extraerCampo(linea, 2);
         coordenadas = UTM(stof(extraerCampo(linea,3)),stof(extraerCampo(linea,4))) ;
 
-        CajaNido nido(distrito, barrio, ubicacion, coordenadas, nullptr);
+        CajaNido nido(distrito, barrio, ubicacion, coordenadas, nullptr, p);
 
         nidos.push_back(nido);
     }

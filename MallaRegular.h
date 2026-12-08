@@ -134,58 +134,36 @@ MallaRegular<T>::MallaRegular(const MallaRegular &orig): xMin(orig.xMin-1), xMax
  */
 template<class T>
 vector<T> *MallaRegular<T>::buscaRadio(float xCentro, float yCentro, float radio) {
+    std::vector<T> *vRango = new std::vector<T>();
 
-    vector<T> *elementosEnRadio = new vector<T>(); //alamcena los elementos encontrados
+    double x_Min,x_Max,y_Min,y_Max,x1,y1;
+    x1=xCentro;
+    y1=yCentro;
+    x_Min=x1-(radio/111.1);
+    x_Max=x1+(radio/111.1);
+    y_Min=y1-(radio/111.1);
+    y_Max=y1+(radio/111.1);
+    int t=0;
 
-    //variables para delomotar la caja
-    float x_min, x_max,
-    y_min, y_max;
+    for (double j=y_Min; j<=y_Max; j=j+tamCasillaY){
+        for (double i=x_Min; i<=x_Max; i=i+tamCasillaX){
+            typename std::list<T>::iterator it;
+            if (i>=xMin && i<=xMax && j>=yMin && j<=yMax) {
+                Casilla<T> *c1 = obtenerCasilla(i,j);
 
-    //(x-r, y-r) hasta (x+r, y+r)
-    x_min = xCentro - radio;
-    x_max = xCentro + radio;
-
-    y_min = yCentro- radio;
-    y_max = yCentro + radio;
-
-    //recortamos el cuadrado a los lim de la malla
-
-    if(x_min < this->xMin) x_min = this->xMin;
-    if(x_max > this->xMax) x_max = this->xMax;
-
-    if(y_min < this->yMin) y_min = this->yMin;
-    if(y_max > this->yMax) y_max = this->yMax;
-
-    //calculamos los delimitantes de los indicen en la malla
-
-    //columnas
-    int min_c = (x_min - this->xMin) / tamCasillaX;
-    int max_c = (x_max - this->xMax) / tamCasillaX;
-
-    //filas
-    int min_f = (y_min - this->yMin) / tamCasillaY;
-    int max_f = (y_max - this->yMax) / tamCasillaY;
-
-    for(int i = min_c; i <= max_c; i++) { //columnas
-        for(int j = min_f; j <= max_f; j++){ //filas
-            Casilla<T> *c = this->obtenerCasilla(i,j);
-            if(c) { //casilla no nula
-                //recorremos los pun tos de la casilla
-                for(typename std::list<T>::iterator it = c->puntos.begin(); it != c->puntos.end(); it++ ) {
-                    float dx = (*it)->getCoordenadas().getx() - xCentro;
-                    float dy = (*it)->getCoordenadas().gety() - yCentro;
-                    float distancia = std::sqrt(dx*dx + dy*dy);
-
-                    if(distancia < radio) {
-                        elementosEnRadio->push_back(*it);
+                for (it = c1->puntos.begin(); it != c1->puntos.end(); it++) {
+                    float dist;
+                    dist = (*it)->getCoordenadas().distancia2(UTM(xCentro, yCentro));
+                    if (dist <= radio) {
+                        t++;
+                        vRango->push_back(*it);
                     }
                 }
             }
-
-
         }
     }
-    return elementosEnRadio;
+    return vRango;
+
 }
 
 

@@ -69,7 +69,7 @@ int main() {
         programaPrueba1(control);
 
         //Ejercicio practica 5
-        {/*
+        {
             cout << "\nEJERCICIOS PRÁCTICA 5" << endl;
             cout << "APARTADO 1: ÁRBOLES CON CAJA NIDO EN EL DISTRITO CENTRO\n";
             const string DISTRITO = "CENTRO";
@@ -97,25 +97,25 @@ int main() {
                     cout << "sin asociar" << endl;
                 }
             }
-    /*
+
             cout << "\nAPARTADO 4: DETALLE DE CINCO CAJAS NIDO\n";
             const unsigned int CAJAS_APARTADO_5[] = {70, 75, 80, 85, 90};
             for (unsigned int linea: CAJAS_APARTADO_5) {
-                CajaNido *caja = control.buscarCajaNido(linea);
+                CajaNido *caja = control.getNido(linea);
                 if (caja == nullptr) {
                     cout << "\tCaja de la línea " << linea << " no encontrada" << endl << endl;
                     continue;
                 }
                 cout << "\t" << "caja de la línea " << linea << endl;
                 cout << "\t" << "coordenadas de la caja: ";
-                mostrarCoordenadas(caja->getCoord());
+                mostrarCoordenadas(caja->getCoordenadas());
                 cout << endl;
                 if (caja->estaEnArbol()) {
                     Arbol *arbol = caja->getArbol();
-                    double distancia2 = caja->getCoord().distancia2(arbol->getCoord());
+                    double distancia2 = caja->getCoordenadas().distancia2(arbol->getCoordenadas());
                     cout << "\t" << "identificador del árbol: " << arbol->getAssetNum() << endl;
                     cout << "\t" << "coordenadas del árbol: ";
-                    mostrarCoordenadas(arbol->getCoord());
+                    mostrarCoordenadas(arbol->getCoordenadas());
                     cout << endl;
                     cout << "\t" << "distancia: " << fixed << setprecision(2) << sqrt(distancia2) << " m"
                             << " (al cuadrado " << distancia2 << ")" << defaultfloat << setprecision(6) << endl;
@@ -128,15 +128,15 @@ int main() {
             }
 
             cout << "APARTADO 6: PARQUES CON ALGUNA CAJA NIDO\n";
-            vector<Parque *> parquesConCaja = control.parquesConCajaNido();
-            cout << "\tParques encontrados: " << parquesConCaja.size() << endl;
-            for (Parque *pq: parquesConCaja) {
-                cout << "\t" << pq->get_cod_parque() << " - " << pq->getNombreParque() << endl;
+            set<Parque *> *parquesConCaja = control.parquesConCajaNido();
+            cout << "\tParques encontrados: " << parquesConCaja->size() << endl;
+            for (set<Parque*>::iterator it = (*parquesConCaja).begin(); it != (*parquesConCaja).end() ; it++) {
+                cout << "\t" << (*it)->getCodigoParque() << " - " << (*it)->getNombreParque() << endl;
             }
         }
 
         //Ejercicio práctica 6
-        {
+       /* {
             std::cout << "EJERCICIOS PRÁCTICA 6" << std::endl;
             std::cout << "APARTADO 1: ÁRBOLES EN UN RADIO" << std::endl;
             Arbol *arbolCentro = control.buscarArbol("6925456");
@@ -233,7 +233,7 @@ int main() {
 
             std::cout << "\nAPARTADO VOLUNTARIO: DIBUJAR LA MALLA EN UNA IMAGEN" << std::endl;
             control.dibujarMalla();*/
-        }
+        //}
     } catch (const exception &error) {
         cerr << "\nError: " << error.what() << '\n';
         return 1;

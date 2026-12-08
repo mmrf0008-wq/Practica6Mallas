@@ -21,7 +21,7 @@
  * @throw std::runtime_error Si ocurre algún error al abrir o leer cualquiera de los ficheros CSV.
  */
 ControlParques::ControlParques(const string &nomFichEspecies, const string &nomFichParques, const string &nomFicheroArboles, const string &nomFicheroNido
-	, float factorCarga) {
+	, float factorCarga ) {
 
 
 	if(nomFichEspecies.empty() || nomFichParques.empty()) {
@@ -76,7 +76,7 @@ ControlParques::ControlParques(const string &nomFichEspecies, const string &nomF
 
 	insertarArbolesMalla();
 
-	if(!LectorCSV::cargarNido(nomFicheroNido, this->nidos)) {
+	if(!LectorCSV::cargarNido(nomFicheroNido, this->nidos, this)) {
 		throw std::runtime_error("[ControlParques:cargaNido]: error al abrir fichero ");
 	}
 	cout << "Cargados los nidos" << endl;
@@ -549,10 +549,23 @@ void ControlParques::redispersar(unsigned int tam) {
  */
 Arbol * ControlParques::buscarArbolCercano(CajaNido &caja, const float &distancia) {
 
-	this->grid.buscaRadio(caja.getCoordenadas().getx(),
-		caja.getCoordenadas().gety());
+	//vector con los arboles que se encuentra a 10mts
+	vector<Arbol*> *encontrados = this->grid.buscaRadio(caja.getCoordenadas().getx(), caja.getCoordenadas().gety(), distancia);
+	Arbol *arbol = nullptr;
+	if(encontrados->size()>0 ) {
+		 arbol = (*encontrados)[0]; //arbol que se encuentre a menor distancia
+		float d_minima = INT_MAX;
+		float d=0;
+		for(int i =1; i < encontrados->size(); i++ ) {
+			d = (*encontrados)[i]->getCoordenadas().distancia2(caja.getCoordenadas());
+			if( d < d_minima ) {
+				d_minima = d;
+				arbol = (*encontrados)[i];
+			}
+		}
+	}
 
-	return nullptr;
+	return arbol;
 }
 
 vector<Arbol *> * ControlParques::buscarArbolesRadio(const float &radio) {

@@ -20,7 +20,7 @@ private:
 
 public:
     CajaNido();
-    CajaNido(const string &distrito,const string &barrio,const string &ubicacion,const UTM &coordenadas,Arbol *itsTree);
+    CajaNido(const string &distrito,const string &barrio,const string &ubicacion,const UTM &coordenadas,Arbol *itsTree, ControlParques *control);
     CajaNido(const CajaNido &orig);
     ~CajaNido();
 
