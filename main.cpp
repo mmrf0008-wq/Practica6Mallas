@@ -4,6 +4,8 @@
 #include <iomanip>
 #include <iostream>
 #include <string>
+
+#include "CajaNido.h"
 #include "MallaRegular.h"
 #include "ControlParques.h"
 #ifdef _WIN32
@@ -63,25 +65,25 @@ int main() {
                 cout << "\t" << arbol->getAssetNum() << " - " << arbol->getNombreComun()
                         << " - " << arbol->getNombreDistrito() << endl;
             }
-            /*
+
 
             cout << "\nAPARTADO 2: CAJAS NIDO ASOCIADAS A UN ÁRBOL\n";
             unsigned int cajasEnArbol = control.contarCajasEnArbol();
             cout << "\tCajas nido asociadas a un árbol: " << cajasEnArbol << endl;
-            cout << "\tCajas nido sin asociar: " << control.get_nests().size() - cajasEnArbol << endl;
+            cout << "\tCajas nido sin asociar: " << control.getTamNidos() - cajasEnArbol << endl;
 
             cout << "\nAPARTADO 3: CAJAS NIDO EN EL DISTRITO CENTRO\n";
             vector<CajaNido *> cajasDistrito = control.cajasEnDistrito(DISTRITO);
             cout << "\tCajas nido encontradas: " << cajasDistrito.size() << endl;
             for (CajaNido *caja: cajasDistrito) {
-                cout << "\tCaja " << control.idCajaNido(caja) << ": ";
+                cout << "\tCaja " << control.getNido(*caja) << ": ";
                 if (caja->estaEnArbol()) {
                     cout << "asociada al árbol " << caja->getArbol()->getAssetNum() << endl;
                 } else {
                     cout << "sin asociar" << endl;
                 }
             }
-
+    /*
             cout << "\nAPARTADO 4: DETALLE DE CINCO CAJAS NIDO\n";
             const unsigned int CAJAS_APARTADO_5[] = {70, 75, 80, 85, 90};
             for (unsigned int linea: CAJAS_APARTADO_5) {

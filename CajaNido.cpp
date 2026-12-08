@@ -63,6 +63,18 @@ bool CajaNido::estaEnArbol() {
     return false;
 }
 
+bool CajaNido::operator==( const CajaNido &rhs) {
+    
+        return this->distrito == rhs.distrito
+               && this->barrio == rhs.barrio
+               && this->ubicacion == rhs.ubicacion
+               && this->coordenadas == rhs.coordenadas
+               && this->itsTree == rhs.itsTree
+               && this->control == rhs.control;
+    
+}
+
+
 /**
  * @def deveulve el arbol mas cercano siempre y cuando este a menos de distancia de metros
  * @param distancia valor con el cual restringimos la distancia de arboles

@@ -41,6 +41,10 @@ public:
     Arbol* getArbol();
     bool estaEnArbol();
 
+    bool operator==( const CajaNido &rhs);
+
+
+
     //Practica de Mallas
     Arbol* buscarArbolCercano(float distancia);
 };

@@ -69,3 +69,10 @@ double UTM::distancia2(const UTM &otra) {
     double dy = this->y - otra.y;
     return (dx * dx) + (dy * dy);
 }
+
+bool operator==(const UTM &lhs, const UTM &rhs) {
+
+  return lhs.x == rhs.x
+         && lhs.y == rhs.y;
+
+}

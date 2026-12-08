@@ -68,11 +68,14 @@ public:
     unsigned int getTamTabla();
 
     void asginarNidosArboles();
+    CajaNido* getNido(const CajaNido &caja );
     CajaNido* getNido(int i);
 
     set<Parque *> *parquesConCajaNido();
 
     void redispersar(unsigned int tam);
+
+
 
     //Práctica de Mallas
     Arbol* buscarArbolCercano(CajaNido &caja, const float &distancia);

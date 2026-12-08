@@ -48,6 +48,9 @@ ControlParques::ControlParques(const string &nomFichEspecies, const string &nomF
 	}
 	cout << "Cargados los nidos" << endl;
 
+	this->asginarNidosArboles();
+	cout << "Asignados los nidos a los arboles " << endl;
+
 }
 
 /**
@@ -384,7 +387,9 @@ list<Arbol*> *ControlParques::buscarArbolesPorEspecieYDistrito(const string &nom
 set<Arbol*> ControlParques::arbolesCajaDistrito(const string& ndistrito) {
 	set<Arbol*> arbolesConCaja;
 	for (int i = 0; i < nidos.size(); i++) {
-		if (nidos[i].getArbol() != nullptr && nidos[i].getArbol()->getNombreDistrito() == ndistrito) {
+		Arbol * a = this->nidos[i].getArbol();
+
+		if (nidos[i].getArbol() && nidos[i].getArbol()->getNombreDistrito() == ndistrito) {
 			arbolesConCaja.insert(nidos[i].getArbol());
 		}
 	}
@@ -449,13 +454,9 @@ unsigned int ControlParques::getTamTabla() {
  */
 void ControlParques::asginarNidosArboles() {
 
-	bool asignado = false;
 	double distancia =0;
 	double masCercano= UINT_MAX;
 	Arbol *arbol_mascercano= nullptr;
-	int cont =0;
-	int j=0;
-
 	for(int i =0; i < this->nidos.size(); i++) {
 		masCercano = UINT_MAX;
 
@@ -472,6 +473,14 @@ void ControlParques::asginarNidosArboles() {
 	}
 
 
+}
+
+CajaNido * ControlParques::getNido(const CajaNido &caja) {
+	for(int i =0; i < this->nidos.size(); i++) {
+		if(this->nidos[i] == caja) {
+			return &this->nidos[i];
+		}
+	}
 }
 
 /**

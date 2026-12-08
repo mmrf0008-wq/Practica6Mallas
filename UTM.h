@@ -20,6 +20,8 @@ public:
     double getx() const;
     double gety() const;
     double distancia2(const UTM &otra);
+
+    friend bool operator==(const UTM &lhs, const UTM &rhs);
 };
 
 
