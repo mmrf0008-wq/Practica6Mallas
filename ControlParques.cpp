@@ -300,7 +300,7 @@ list<Parque>* ControlParques::listarParqueArbol(string nombre_comun) {
 		}
 		if(hay) encontrados->push_back(i->second);
 	}
-	if(encontrados->size() >0) return  encontrados;
+	if(!encontrados->empty()) return  encontrados;
 
 	return nullptr;
 }
@@ -318,7 +318,7 @@ vector<Arbol *>* ControlParques::buscarArbolNombreComun(string nombre_comun) {
 			encontrados->push_back(new Arbol(*i->second));
 		}
 	}
-	if(encontrados->size() >0) return encontrados;
+	if(!encontrados->empty()) return encontrados;
 
 	return nullptr;
 }
@@ -402,12 +402,12 @@ unsigned int ControlParques::getTamNidos() const {
  * @param numDistrito Número identificador del distrito.
  * @return Puntero a una lista dinámica de punteros a Arbol que cumplen ambas condiciones.
  */
-list<Arbol*> *ControlParques::buscarArbolesPorEspecieYDistrito(const string &nombreComun, int numDistrito) {
-	list<Arbol *> *lista = new list<Arbol *>();
+list<Arbol *> &ControlParques::buscarArbolesPorEspecieYDistrito(const string &nombreComun, int numDistrito) {
+	list<Arbol *> lista ;
 
 	for(multimap<string,Arbol*>::iterator i = this->treeName.begin(); i != this->treeName.end(); i++) {
 		if(i->second->getNombreComun() == nombreComun && i->second->getNumDistrito() == numDistrito) {
-			lista->push_back(i->second);
+			lista.push_back(i->second);
 		}
 	}
 	return lista;
@@ -418,13 +418,13 @@ list<Arbol*> *ControlParques::buscarArbolesPorEspecieYDistrito(const string &nom
  * @param ndistrito Nombre del distrito a consultar.
  * @return Conjunto (std::set) de punteros a los árboles con caja nido en ese distrito.
  */
-set<Arbol*> ControlParques::arbolesCajaDistrito(const string& ndistrito) {
+set<Arbol *> &ControlParques::arbolesCajaDistrito(const string &ndistrito) {
 	set<Arbol*> arbolesConCaja;
 	for (int i = 0; i < nidos.size(); i++) {
 		Arbol * a = this->nidos[i].getArbol();
 
-		if (nidos[i].getArbol() && nidos[i].getArbol()->getNombreDistrito() == ndistrito) {
-			arbolesConCaja.insert(nidos[i].getArbol());
+		if (a && a->getNombreDistrito() == ndistrito) {
+			arbolesConCaja.insert(a);
 		}
 	}
 
@@ -452,7 +452,7 @@ unsigned int ControlParques::contarCajasEnArbol() {
  * @param nbre_distrito Nombre del distrito a consultar.
  * @return Vector de punteros a las cajas nido ubicadas en dicho distrito.
  */
-vector<CajaNido*> ControlParques::cajasEnDistrito(const string& nbre_distrito) {
+vector<CajaNido *> &ControlParques::cajasEnDistrito(const string &nbre_distrito) {
 	vector<CajaNido*> vectorNidos;
 
 	for (int i = 0; i < nidos.size(); i++) {
@@ -519,7 +519,7 @@ CajaNido * ControlParques::getNido(int i) {
  * @return Puntero a un std::set dinámico con los punteros a los parques correspondientes.
  */
 set<Parque *> *ControlParques::parquesConCajaNido() {
-	set<Parque*> *aux = new set<Parque*>();
+	set<Parque*> *aux = new set<Parque *>();
 	Parque *parque;
 
 	for(int i =0;i < this->nidos.size(); i++) {
@@ -552,7 +552,7 @@ Arbol * ControlParques::buscarArbolCercano(CajaNido &caja, const float &distanci
 	//vector con los arboles que se encuentra a 10mts
 	vector<Arbol*> *encontrados = this->grid.buscaRadio(caja.getCoordenadas().getx(), caja.getCoordenadas().gety(), distancia);
 	Arbol *arbol = nullptr;
-	if(encontrados->size()>0 ) {
+	if(!encontrados->empty() ) {
 		 arbol = (*encontrados)[0]; //arbol que se encuentre a menor distancia
 		float d_minima = INT_MAX;
 		float d=0;
@@ -568,8 +568,20 @@ Arbol * ControlParques::buscarArbolCercano(CajaNido &caja, const float &distanci
 	return arbol;
 }
 
-vector<Arbol *> * ControlParques::buscarArbolesRadio(const float &radio) {
-	return nullptr;
+/**
+ * devuelve todos los arboles cercanos a otro arbol dada una distancia d
+ * @param radio 
+ * @param arbol 
+ * @return 
+ */
+vector<Arbol *> &ControlParques::buscarArbolesRadio(const float &radio, const Arbol &arbol) {
+
+	vector<Arbol*> encontrados;
+
+
+	return encontrados;
+	
+	
 }
 
 

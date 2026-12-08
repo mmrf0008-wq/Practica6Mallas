@@ -136,17 +136,18 @@ int main() {
         }
 
         //Ejercicio práctica 6
-       /* {
+        {
             std::cout << "EJERCICIOS PRÁCTICA 6" << std::endl;
             std::cout << "APARTADO 1: ÁRBOLES EN UN RADIO" << std::endl;
             Arbol *arbolCentro = control.buscarArbol("6925456");
-            std::vector<Arbol *> arbolesRadio = control.buscarArbolesRadio(arbolCentro, 50);
+            std::vector<Arbol *> arbolesRadio = control.buscarArbolesRadio( 50, *arbolCentro);
             std::cout << "\t Árboles en el radio: " << to_string(arbolesRadio.size()) << std::endl;
             for (int i = 0; i < 10 && i < arbolesRadio.size(); ++i) {
                 cout << "\t" << arbolesRadio[i]->getAssetNum() << " - " << arbolesRadio[i]->getNombreComun()
                         << " - " << arbolesRadio[i]->getNombreDistrito() << endl;
             }
 
+            /*
             std::cout << "\nAPARTADO 2: BUSCAR POR ID" << std::endl;
             std::vector<std::string> ids = {"5231690", "5231639", "5231684", "10056244"};
             std::vector<Arbol> buscados; //Copia porque algunos se borran después
@@ -233,7 +234,7 @@ int main() {
 
             std::cout << "\nAPARTADO VOLUNTARIO: DIBUJAR LA MALLA EN UNA IMAGEN" << std::endl;
             control.dibujarMalla();*/
-        //}
+        }
     } catch (const exception &error) {
         cerr << "\nError: " << error.what() << '\n';
         return 1;

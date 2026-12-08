@@ -55,13 +55,15 @@ public:
 
     Especie* especieMasComunEnParque(const string &nombreParque);
 
-    list<Arbol*> *buscarArbolesPorEspecieYDistrito(const string &nombreComun, int numDistrito);
+    list<Arbol *> &buscarArbolesPorEspecieYDistrito(const string &nombreComun, int numDistrito);
 
     //Practica tabla hash
     Arbol *buscarArbol(const string &asnum);
-    set<Arbol*> arbolesCajaDistrito(const string& ndistrito);
+
+    set<Arbol *> &arbolesCajaDistrito(const string &ndistrito);
     unsigned int contarCajasEnArbol();
-    vector<CajaNido*> cajasEnDistrito(const string& nbre_distrito);
+
+    vector<CajaNido *> &cajasEnDistrito(const string &nbre_distrito);
     static unsigned long djb2(const char* str);
     unsigned int getTamNidos() const;
     void mostrarEstadoTabla();
@@ -81,7 +83,8 @@ public:
 
     //Práctica de Mallas
     Arbol* buscarArbolCercano(CajaNido &caja, const float &distancia);
-    vector<Arbol*>* buscarArbolesRadio(const float &radio);
+
+    vector<Arbol *> &buscarArbolesRadio(const float &radio, const Arbol &arbol);
 };
 
 
