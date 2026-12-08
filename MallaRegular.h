@@ -51,8 +51,8 @@ template<class T>
 MallaRegular<T>::MallaRegular() {}
 
 template<class T>
-MallaRegular<T>::MallaRegular(float aXMin, float aYMin, float aXMax, float aYMax, int nDiv): xMin(aXMin),yMin(aYMin),
-                            xMax(aXMax),yMax(aYMax),nDiv(nDiv) {
+MallaRegular<T>::MallaRegular(float aXMin, float aYMin, float aXMax, float aYMax, int nDiv): xMin(aXMin-1),yMin(aYMin-1),
+                            xMax(aXMax+1),yMax(aYMax+1),nDiv(nDiv) {
 
     tamCasillaX = (xMax - xMin) / nDiv;
     tamCasillaY = (yMax - yMin) / nDiv;
@@ -65,9 +65,10 @@ MallaRegular<T>::~MallaRegular() {}
 template<typename T>
 void MallaRegular<T>::insertar(float x, float y, const T& dato){
     Casilla<T> *casilla = obtenerCasilla(x,y);
-    if (casilla->puntos.size() > 500) {
-        throw out_of_range("[MallaRegular::insertar]: La casilla ya está completa");
+    if (!casilla || casilla->puntos.size() > 500) {
+        throw out_of_range("[MallaRegular::insertar]: La casilla ya está completa o no existe");
     }
+
     casilla->insertar(dato);
 }
 
@@ -94,15 +95,24 @@ unsigned int MallaRegular<T>::maxElementosPorCelda() {
 
 template<class T>
 float MallaRegular<T>::promedioElementosPorCelda() {    //Se puede utilizar para comprobar si en cada casilla hay menos de 500 arboles
-    float sumatorio = 0;
+    float contador=0.0;
 
-    for (int i = xMin; i < nDiv; i++) {
-        for (int j = yMin; j < nDiv; j++) {
-            sumatorio += malla[i][j].puntos.size();
+    //calculamos cuantas columnas y filas tiene la malla
+    float nDivX = (this->xMax - this->xMin ) / this->tamCasillaX;
+    float nDivY = (this->yMax - this->yMin) / this->tamCasillaY;
+    float totalCasillas = nDivX * nDivY;
+
+    Casilla<T> *c;
+
+    for (float i = this->yMin ; i <= this->yMax; i = i + tamCasillaY) {
+        for(float j = this->xMin; j <= this->xMax; j = j + tamCasillaX) {
+            c= obtenerCasilla(j,i);
+            if(c && c->puntos.size() > 0) {
+                contador++;
+            }
         }
     }
-
-    return sumatorio / ( nDiv * nDiv );
+    return ( contador / totalCasillas);
 }
 
 template<class T>
@@ -112,7 +122,7 @@ bool MallaRegular<T>::borrar(float x, float y, const T &dato) {
 }
 
 template<class T>
-MallaRegular<T>::MallaRegular(const MallaRegular &orig): xMin(orig.xMin), xMax(orig.xMax), yMin(orig.yMin), yMax(orig.yMax),
+MallaRegular<T>::MallaRegular(const MallaRegular &orig): xMin(orig.xMin-1), xMax(orig.xMax+1), yMin(orig.yMin-1), yMax(orig.yMax+1),
                         tamCasillaX(orig.tamCasillaX), tamCasillaY(orig.tamCasillaY), nDiv(orig.nDiv), malla(orig.malla) {}
 
 /**

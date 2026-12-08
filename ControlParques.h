@@ -65,6 +65,7 @@ public:
     static unsigned long djb2(const char* str);
     unsigned int getTamNidos() const;
     void mostrarEstadoTabla();
+    void insertarArbolesMalla();
     unsigned int getTamTabla();
 
     void asginarNidosArboles();

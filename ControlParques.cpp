@@ -39,14 +39,42 @@ ControlParques::ControlParques(const string &nomFichEspecies, const string &nomF
 	}
 	this->arboles = ThashArbol(134449, factorCarga); //ESTABLECEMOS EL FACTOR CARTA Y LA CANT DE ELEMENTOS
 
-	//creación de la malla
-	
-
 	cout << "cargados los parques" << endl;
 	if(!a.cargosArbol(this->arboles, nomFicheroArboles, this->parques, this->variantes,treeName)) { // lectura de arboles y ligue entre arbol y parque
 		throw std::runtime_error("[ControlParques:cargaArboles]: error al abrir fichero ");
 	}
 	cout << "Cargados los arboles" << endl;
+
+	//creación de malla
+	//buscamos los puntos mayores y menores en tree name
+
+
+	multimap<string, Arbol*>::iterator it = this->treeName.begin();
+	float x_min = it->second->getCoordenadas().getx();
+	float x_max = x_min;
+
+	float y_min = it->second->getCoordenadas().gety();
+	float y_max = y_min;
+	it++;
+
+	for(; it != this->treeName.end(); it++) {
+		if(it->second->getCoordenadas().getx() < x_min) {
+			x_min = it->second->getCoordenadas().getx();
+		}
+		if(it->second->getCoordenadas().getx() > x_max) {
+			x_max = it->second->getCoordenadas().getx();
+		}
+		if(it->second->getCoordenadas().gety()  <y_min) {
+			y_min = it->second->getCoordenadas().gety();
+		}
+		if(it->second->getCoordenadas().gety() > y_max) {
+			y_max = it->second->getCoordenadas().gety();
+		}
+	}
+
+	this->grid = MallaRegular<Arbol*>(x_min, y_min, x_max, y_max, 500);
+
+	insertarArbolesMalla();
 
 	if(!LectorCSV::cargarNido(nomFicheroNido, this->nidos)) {
 		throw std::runtime_error("[ControlParques:cargaNido]: error al abrir fichero ");
@@ -445,6 +473,15 @@ void ControlParques::mostrarEstadoTabla() {
 	cout << "Promedio de colisiones por insercion: " << arboles.promedioColisiones() << endl;
 	cout << "Factor de carga de la tabla: " << arboles.factorCarga() << endl;
 	cout << "Tamanio de la tabla: " << arboles.tamTabla() << endl;
+}
+
+void ControlParques::insertarArbolesMalla() {
+
+	multimap<string, Arbol*>::iterator it = this->treeName.begin();
+	while(it != this->treeName.end() ){
+		this->grid.insertar(it->second->getCoordenadas().getx(),it->second->getCoordenadas().gety(), it->second );
+		it++;
+	}
 }
 
 /**

@@ -13,7 +13,7 @@ UTM::UTM():x(0),y(0) {}
  * @param x Coordenada horizontal (Este) en metros.
  * @param y Coordenada vertical (Norte) en metros.
  */
-UTM::UTM(double x, double y):x(x),y(y) {}
+UTM::UTM(float x, float y):x(x),y(y) {}
 
 /**
  * @brief Constructor de copia de UTM.
@@ -31,7 +31,7 @@ UTM::~UTM() {}
  * @brief Establece el valor de la coordenada X.
  * @param x Nuevo valor para la coordenada X.
  */
-void UTM::setx(double x) {
+void UTM::setx(float x) {
     this->x = x;
 }
 
@@ -39,23 +39,23 @@ void UTM::setx(double x) {
  * @brief Establece el valor de la coordenada Y.
  * @param y Nuevo valor para la coordenada Y.
  */
-void UTM::sety(double y) {
+void UTM::sety(float y) {
     this->y = y;
 }
 
 /**
  * @brief Devuelve el valor de la coordenada X.
- * @return Valor de tipo double correspondiente a la coordenada X.
+ * @return Valor de tipo float correspondiente a la coordenada X.
  */
-double UTM::getx() const {
+float UTM::getx() const {
     return this->x;
 }
 
 /**
  * @brief Devuelve el valor de la coordenada Y.
- * @return Valor de tipo double correspondiente a la coordenada Y.
+ * @return Valor de tipo float correspondiente a la coordenada Y.
  */
-double UTM::gety() const {
+float UTM::gety() const {
     return this->y;
 }
 
@@ -64,9 +64,9 @@ double UTM::gety() const {
  * @param otra Coordenada UTM destino respecto a la cual calcular la distancia.
  * @return Distancia al cuadrado (dx² + dy²) entre ambas coordenadas.
  */
-double UTM::distancia2(const UTM &otra) {
-    double dx = this->x -otra.x;
-    double dy = this->y - otra.y;
+float UTM::distancia2(const UTM &otra) {
+    float dx = this->x -otra.x;
+    float dy = this->y - otra.y;
     return (dx * dx) + (dy * dy);
 }
 

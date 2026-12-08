@@ -8,18 +8,18 @@
 
 class UTM {
 private:
-    double x;
-    double y;
+    float x;
+    float y;
 public:
     UTM();
-    UTM(double x, double y);
+    UTM(float x, float y);
     UTM(const UTM &orig);
     ~UTM();
-    void setx(double x);
-    void sety(double y);
-    double getx() const;
-    double gety() const;
-    double distancia2(const UTM &otra);
+    void setx(float x);
+    void sety(float y);
+    float getx() const;
+    float gety() const;
+    float distancia2(const UTM &otra);
 
     friend bool operator==(const UTM &lhs, const UTM &rhs);
 };
