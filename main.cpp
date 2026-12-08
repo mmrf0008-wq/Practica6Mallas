@@ -41,6 +41,18 @@ void mostrarCoordenadas(const UTM &coord) {
     cout << defaultfloat << setprecision(6);
 }*/
 
+void programaPrueba1(ControlParques &control) {
+
+    cout << "Programa de prueba 1" << endl;
+
+    cout << "************Metrica de la malla************" << endl;
+
+    cout << "Promedio de elementos por celda " << control.getGrid().promedioElementosPorCelda() << endl;
+    cout << "Maximo de elementos por celda " << control.getGrid().maxElementosPorCelda() << endl;
+
+    cout << "************************************************" << endl;
+}
+
 int main() {
 #ifdef _WIN32
     SetConsoleOutputCP(CP_UTF8);
@@ -54,8 +66,10 @@ int main() {
             RUTA_CAJAS_NIDO, 0.65);
 
 
+        programaPrueba1(control);
+
         //Ejercicio practica 5
-        {
+        {/*
             cout << "\nEJERCICIOS PRÁCTICA 5" << endl;
             cout << "APARTADO 1: ÁRBOLES CON CAJA NIDO EN EL DISTRITO CENTRO\n";
             const string DISTRITO = "CENTRO";
@@ -75,10 +89,10 @@ int main() {
             cout << "\nAPARTADO 3: CAJAS NIDO EN EL DISTRITO CENTRO\n";
             vector<CajaNido *> cajasDistrito = control.cajasEnDistrito(DISTRITO);
             cout << "\tCajas nido encontradas: " << cajasDistrito.size() << endl;
-            for (CajaNido *caja: cajasDistrito) {
-                cout << "\tCaja " << control.getNido(*caja) << ": ";
-                if (caja->estaEnArbol()) {
-                    cout << "asociada al árbol " << caja->getArbol()->getAssetNum() << endl;
+           for(int i =0; i < cajasDistrito.size(); i++){
+                cout << "\tCaja " << i << ": ";
+                if (cajasDistrito[i]->estaEnArbol()) {
+                    cout << "asociada al árbol " << cajasDistrito[i]->getArbol()->getAssetNum() << endl;
                 } else {
                     cout << "sin asociar" << endl;
                 }

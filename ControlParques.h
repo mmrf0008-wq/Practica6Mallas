@@ -28,7 +28,7 @@ private:
 
 public:
     ControlParques(const string &nomFichEspecies, const string &nomFichParques,
-        const string &nomFiceroArbol, const string &nomFicheroNido, double factorCarga);
+        const string &nomFiceroArbol, const string &nomFicheroNido, float factorCarga);
     ~ControlParques();
 
     Parque *buscarParque(const string &nombre);
@@ -72,6 +72,7 @@ public:
     CajaNido* getNido(int i);
 
     set<Parque *> *parquesConCajaNido();
+    MallaRegular<Arbol*>&getGrid();
 
     void redispersar(unsigned int tam);
 

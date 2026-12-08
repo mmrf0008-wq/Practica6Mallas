@@ -21,7 +21,9 @@
  * @throw std::runtime_error Si ocurre algún error al abrir o leer cualquiera de los ficheros CSV.
  */
 ControlParques::ControlParques(const string &nomFichEspecies, const string &nomFichParques, const string &nomFicheroArboles, const string &nomFicheroNido
-	, double factorCarga) {
+	, float factorCarga) {
+
+
 	if(nomFichEspecies.empty() || nomFichParques.empty()) {
 		throw invalid_argument("[ControlParques]: parametros no validos ");
 	}
@@ -37,6 +39,9 @@ ControlParques::ControlParques(const string &nomFichEspecies, const string &nomF
 	}
 	this->arboles = ThashArbol(134449, factorCarga); //ESTABLECEMOS EL FACTOR CARTA Y LA CANT DE ELEMENTOS
 
+	//creación de la malla
+	
+
 	cout << "cargados los parques" << endl;
 	if(!a.cargosArbol(this->arboles, nomFicheroArboles, this->parques, this->variantes,treeName)) { // lectura de arboles y ligue entre arbol y parque
 		throw std::runtime_error("[ControlParques:cargaArboles]: error al abrir fichero ");
@@ -48,6 +53,7 @@ ControlParques::ControlParques(const string &nomFichEspecies, const string &nomF
 	}
 	cout << "Cargados los nidos" << endl;
 
+	//las asignacion entre aja nido y arbples se hace usando el grid
 	this->asginarNidosArboles();
 	cout << "Asignados los nidos a los arboles " << endl;
 
@@ -454,34 +460,14 @@ unsigned int ControlParques::getTamTabla() {
  */
 void ControlParques::asginarNidosArboles() {
 
-	double distancia =0;
-	double masCercano= UINT_MAX;
 	Arbol *arbol_mascercano= nullptr;
 	for(int i =0; i < this->nidos.size(); i++) {
-		masCercano = UINT_MAX;
+		arbol_mascercano = this->buscarArbolCercano(this->nidos[i], 100);
 
-		for(multimap<string,Arbol*>::iterator it = this->treeName.begin(); it != this->treeName.end(); it++) {
-			distancia = it->second->getCoordenadas().distancia2(nidos[i].getCoordenadas());
-			if(distancia < masCercano) {
-				masCercano = distancia;
-				arbol_mascercano = it->second;
-			}
-		}
-		if(masCercano < 100) {
-			nidos[i].setArbol(arbol_mascercano);
-		}
-	}
-
-
-}
-
-CajaNido * ControlParques::getNido(const CajaNido &caja) {
-	for(int i =0; i < this->nidos.size(); i++) {
-		if(this->nidos[i] == caja) {
-			return &this->nidos[i];
-		}
+		nidos[i].setArbol(arbol_mascercano);
 	}
 }
+
 
 /**
  * @brief Obtiene un puntero a la caja nido situada en la posición indicada del vector.
@@ -510,6 +496,10 @@ set<Parque *> *ControlParques::parquesConCajaNido() {
 	return aux;
 }
 
+MallaRegular<Arbol *>& ControlParques::getGrid() {
+	return this->grid;
+}
+
 void ControlParques::redispersar(unsigned int tam) {
 	this->arboles.redispersar(tam);
 }
@@ -521,6 +511,10 @@ void ControlParques::redispersar(unsigned int tam) {
  * @return
  */
 Arbol * ControlParques::buscarArbolCercano(CajaNido &caja, const float &distancia) {
+
+	this->grid.buscaRadio(caja.getCoordenadas().getx(),
+		caja.getCoordenadas().gety());
+
 	return nullptr;
 }
 
