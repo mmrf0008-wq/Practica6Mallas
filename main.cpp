@@ -127,7 +127,7 @@ int main() {
                 cout << endl;
             }
 
-            cout << "APARTADO 6: PARQUES CON ALGUNA CAJA NIDO\n";
+            cout << "APARTADO 5: PARQUES CON ALGUNA CAJA NIDO\n";
             set<Parque *> *parquesConCaja = control.parquesConCajaNido();
             cout << "\tParques encontrados: " << parquesConCaja->size() << endl;
             for (set<Parque*>::iterator it = (*parquesConCaja).begin(); it != (*parquesConCaja).end() ; it++) {
@@ -138,7 +138,7 @@ int main() {
         //Ejercicio práctica 6
         {
             std::cout << "EJERCICIOS PRÁCTICA 6" << std::endl;
-            std::cout << "APARTADO 1: ÁRBOLES EN UN RADIO" << std::endl;
+            std::cout << "APARTADO 1: ÁRBOLES EN UN RADIO DE 50 METROS" << std::endl;
             Arbol *arbolCentro = control.buscarArbol("6925456");
             std::vector<Arbol *> *arbolesRadio = control.buscarArbolesRadio( 50, *arbolCentro);
             std::cout << "\t Árboles en el radio: " << to_string(arbolesRadio->size()) << std::endl;
