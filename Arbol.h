@@ -71,6 +71,8 @@ public:
     void set_is_into(Parque *is_into);
     string getNombreDistrito() const;
 
+    void set_nombre_distrito(const string &nombre_distrito);
+
     UTM getCoordenadas() const;
 
 };

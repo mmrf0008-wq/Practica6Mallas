@@ -294,6 +294,10 @@ string Arbol::getNombreDistrito() const {
     return nombre_distrito;
 }
 
+void Arbol::set_nombre_distrito(const string &nombre_distrito) {
+	this->nombre_distrito = nombre_distrito;
+}
+
 /**
  * @brief Obtiene las coordenadas geográficas UTM del árbol.
  * @return Objeto UTM con las coordenadas (X, Y) del árbol.

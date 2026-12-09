@@ -43,6 +43,7 @@ public:
     vector<Arbol*>& buscarArbolesRango(const string &asNumMin, const string &asNumMax);
 
     Arbol *getArbolMasAlto();
+    int getTamTreeName();
     bool buscar_tipo_planta(const TipoPlanta &tipo_planta,  vector<TipoPlanta> tipos);
     unsigned int contarEspecies(const string &nombreparque);
 
@@ -60,15 +61,16 @@ public:
     //Practica tabla hash
     Arbol *buscarArbol(const string &asnum);
 
-    set<Arbol *> &arbolesCajaDistrito(const string &ndistrito);
+    set<Arbol *> *arbolesCajaDistrito(const string &ndistrito);
     unsigned int contarCajasEnArbol();
 
-    vector<CajaNido *> &cajasEnDistrito(const string &nbre_distrito);
+    vector<CajaNido *> *cajasEnDistrito(const string &nbre_distrito);
     static unsigned long djb2(const char* str);
     unsigned int getTamNidos() const;
     void mostrarEstadoTabla();
     void insertarArbolesMalla();
     unsigned int getTamTabla();
+    void insertaArbol(const Arbol &ar);
 
     void asginarNidosArboles();
     CajaNido* getNido(const CajaNido &caja );
@@ -79,12 +81,15 @@ public:
 
     void redispersar(unsigned int tam);
 
+    std::multimap<string, Arbol *> get_tree_name() const;
+
+    void borrarArbol(const string &assNum);
 
 
     //Práctica de Mallas
     Arbol* buscarArbolCercano(CajaNido &caja, const float &distancia);
 
-    vector<Arbol *> &buscarArbolesRadio(const float &radio, const Arbol &arbol);
+    vector<Arbol *> *buscarArbolesRadio(const float &radio, const Arbol &arbol);
 };
 
 

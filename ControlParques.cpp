@@ -234,6 +234,10 @@ Arbol *ControlParques::getArbolMasAlto() {
 	return encontrado; 
 }
 
+int ControlParques::getTamTreeName() {
+	return this->treeName.size();
+}
+
 /**
  * @brief Comprueba si un tipo de planta ya se encuentra dentro de un vector dado.
  * @param tipo_planta Tipo de planta a comprobar.
@@ -418,13 +422,12 @@ list<Arbol *> &ControlParques::buscarArbolesPorEspecieYDistrito(const string &no
  * @param ndistrito Nombre del distrito a consultar.
  * @return Conjunto (std::set) de punteros a los árboles con caja nido en ese distrito.
  */
-set<Arbol *> &ControlParques::arbolesCajaDistrito(const string &ndistrito) {
-	set<Arbol*> arbolesConCaja;
+set<Arbol *> *ControlParques::arbolesCajaDistrito(const string &ndistrito) {
+	set<Arbol*> *arbolesConCaja = new set<Arbol *>();
 	for (int i = 0; i < nidos.size(); i++) {
 		Arbol * a = this->nidos[i].getArbol();
-
 		if (a && a->getNombreDistrito() == ndistrito) {
-			arbolesConCaja.insert(a);
+			arbolesConCaja->insert(a);
 		}
 	}
 
@@ -452,12 +455,12 @@ unsigned int ControlParques::contarCajasEnArbol() {
  * @param nbre_distrito Nombre del distrito a consultar.
  * @return Vector de punteros a las cajas nido ubicadas en dicho distrito.
  */
-vector<CajaNido *> &ControlParques::cajasEnDistrito(const string &nbre_distrito) {
-	vector<CajaNido*> vectorNidos;
+vector<CajaNido *> *ControlParques::cajasEnDistrito(const string &nbre_distrito) {
+	vector<CajaNido*> *vectorNidos = new vector<CajaNido *>();
 
 	for (int i = 0; i < nidos.size(); i++) {
 		if (nidos[i].getDistrito() == nbre_distrito) {
-			vectorNidos.push_back(&nidos[i]);
+			vectorNidos->push_back(&nidos[i]);
 		}
 	}
 
@@ -490,6 +493,15 @@ void ControlParques::insertarArbolesMalla() {
  */
 unsigned int ControlParques::getTamTabla() {
 	return arboles.tamTabla();
+}
+
+void ControlParques::insertaArbol(const Arbol &ar) {
+
+	Arbol *a = new Arbol(ar);
+
+	this->treeName.insert({ar.getAssetNum(),a});
+	this->grid.insertar(a->getCoordenadas().getx(), a->getCoordenadas().gety(), a);
+	this->arboles.insertar(djb2(a->getAssetNum().c_str()),*a);
 }
 
 /**
@@ -541,6 +553,38 @@ void ControlParques::redispersar(unsigned int tam) {
 	this->arboles.redispersar(tam);
 }
 
+std::multimap<string, Arbol *> ControlParques::get_tree_name() const {
+	return treeName;
+}
+
+void ControlParques::borrarArbol(const string &assNum) {
+
+	Arbol *a = this->arboles.buscar(djb2(assNum.c_str()));
+	//eliminamos del multimapa
+	multimap<string, Arbol*>::iterator it = this->treeName.find(a->getNombreComun());
+
+	if( it != this->treeName.end()) {
+		 this->treeName.erase(it);
+		cout << "Arbol " << assNum << " eliminado del multimapa " << endl;
+
+		cout << "size " << this->treeName.size();
+	}
+
+	//eliminamos de tabla hash
+	if(this->arboles.borrar(djb2(assNum.c_str())) ) {
+		cout << "Arbol " << assNum << " eliminado de la tabla hash " << endl;
+	}
+
+	if (this->grid.borrar(a->getCoordenadas().getx(), a->getCoordenadas().gety(), a)) {
+		cout << "Arbol "  << assNum << " eliminado de la malla " << endl;
+	}
+
+	Parque *p = a->getParque();
+	p->borrarArbol(*a);
+	a=nullptr;
+
+}
+
 /**
  * llamado por el constructor, encuentra si existe, el arbol mas cernano y asocia los nidos a arboles en caso de que existan
  * @param caja
@@ -574,10 +618,11 @@ Arbol * ControlParques::buscarArbolCercano(CajaNido &caja, const float &distanci
  * @param arbol 
  * @return 
  */
-vector<Arbol *> &ControlParques::buscarArbolesRadio(const float &radio, const Arbol &arbol) {
+vector<Arbol *> *ControlParques::buscarArbolesRadio(const float &radio, const Arbol &arbol) {
 
-	vector<Arbol*> encontrados;
+	vector<Arbol*> *encontrados = nullptr;
 
+	encontrados = this->grid.buscaRadio(arbol.getCoordenadas().getx(), arbol.getCoordenadas().gety(), radio);
 
 	return encontrados;
 	

@@ -320,6 +320,7 @@ bool  LectorCSV::cargarParques(map<int, Parque> &parques, const std::string &rut
  * @param parques Lista de parques con los que se enlazan los árboles.
  * @param especies Vector de especies para asignar la especie de cada árbol.
  * @param treeName Multimap (clave: nombre común) con punteros a los árboles del mapa.
+ * @param control
  * @return true si la carga se ha completado.
  * @throw std::runtime_error Si no se puede abrir el fichero.
  */
@@ -343,21 +344,25 @@ bool  LectorCSV::cargosArbol(ThashArbol & arboles, const std::string &rutaFicher
 
         Arbol arbol = leerArbol_csv(linea, especies);
 
+        Arbol *a = new Arbol(arbol);
         bool ligado = false;
         for(map<int, Parque>::iterator i = parques.begin(); i != parques.end() && !ligado; i++) { //ligamos el arbol con un parque
 
             if(i->second.getCodigoParque() == arbol.get_num_parque()) {
-                i->second.insertarArbol(&(arbol));
-                arbol.set_is_into(&i->second);
+                i->second.insertarArbol(a);
+                a->set_is_into(&i->second);
+
                 ligado = true;
             }
         }
 
-        unsigned long a = ControlParques::djb2(arbol.getAssetNum().c_str());
-        if(!arboles.insertar(a, arbol)) {
+        unsigned long al = ControlParques::djb2(arbol.getAssetNum().c_str());
+        if(!arboles.insertar(al, *a)) {
             cout << "El arbol " << arbol.getAssetNum() << " no se ha podido insertar " << endl;
         }
-        treeName.insert({arbol.getNombreComun(), new Arbol(arbol)});
+        treeName.insert({arbol.getNombreComun(), a});
+
+
     }
     return true;
 }

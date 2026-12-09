@@ -73,11 +73,11 @@ int main() {
             cout << "\nEJERCICIOS PRÁCTICA 5" << endl;
             cout << "APARTADO 1: ÁRBOLES CON CAJA NIDO EN EL DISTRITO CENTRO\n";
             const string DISTRITO = "CENTRO";
-            set<Arbol *> arbolesConCaja = control.arbolesCajaDistrito(DISTRITO);
-            cout << "\tÁrboles encontrados: " << arbolesConCaja.size() << endl;
-            for (Arbol *arbol: arbolesConCaja) {
-                cout << "\t" << arbol->getAssetNum() << " - " << arbol->getNombreComun()
-                        << " - " << arbol->getNombreDistrito() << endl;
+            set<Arbol *> *arbolesConCaja = control.arbolesCajaDistrito(DISTRITO);
+            cout << "\tÁrboles encontrados: " << arbolesConCaja->size() << endl;
+            for (set<Arbol*>::iterator it = (*arbolesConCaja).begin(); it != (*arbolesConCaja).end();it++) {
+                cout << "\t" << (*it)->getAssetNum() << " - " << (*it)->getNombreComun()
+                        << " - " << (*it)->getNombreDistrito() << endl;
             }
 
 
@@ -87,12 +87,12 @@ int main() {
             cout << "\tCajas nido sin asociar: " << control.getTamNidos() - cajasEnArbol << endl;
 
             cout << "\nAPARTADO 3: CAJAS NIDO EN EL DISTRITO CENTRO\n";
-            vector<CajaNido *> cajasDistrito = control.cajasEnDistrito(DISTRITO);
-            cout << "\tCajas nido encontradas: " << cajasDistrito.size() << endl;
-           for(int i =0; i < cajasDistrito.size(); i++){
+            vector<CajaNido *> *cajasDistrito = control.cajasEnDistrito(DISTRITO);
+            cout << "\tCajas nido encontradas: " << cajasDistrito->size() << endl;
+           for(int i =0; i < cajasDistrito->size(); i++){
                 cout << "\tCaja " << i << ": ";
-                if (cajasDistrito[i]->estaEnArbol()) {
-                    cout << "asociada al árbol " << cajasDistrito[i]->getArbol()->getAssetNum() << endl;
+                if ((*cajasDistrito)[i]->estaEnArbol()) {
+                    cout << "asociada al árbol " << (*cajasDistrito)[i]->getArbol()->getAssetNum() << endl;
                 } else {
                     cout << "sin asociar" << endl;
                 }
@@ -140,14 +140,14 @@ int main() {
             std::cout << "EJERCICIOS PRÁCTICA 6" << std::endl;
             std::cout << "APARTADO 1: ÁRBOLES EN UN RADIO" << std::endl;
             Arbol *arbolCentro = control.buscarArbol("6925456");
-            std::vector<Arbol *> arbolesRadio = control.buscarArbolesRadio( 50, *arbolCentro);
-            std::cout << "\t Árboles en el radio: " << to_string(arbolesRadio.size()) << std::endl;
-            for (int i = 0; i < 10 && i < arbolesRadio.size(); ++i) {
-                cout << "\t" << arbolesRadio[i]->getAssetNum() << " - " << arbolesRadio[i]->getNombreComun()
-                        << " - " << arbolesRadio[i]->getNombreDistrito() << endl;
+            std::vector<Arbol *> *arbolesRadio = control.buscarArbolesRadio( 50, *arbolCentro);
+            std::cout << "\t Árboles en el radio: " << to_string(arbolesRadio->size()) << std::endl;
+            for (int i = 0; i < 10 && i < arbolesRadio->size(); ++i) {
+                cout << "\t" << (*arbolesRadio)[i]->getAssetNum() << " - " << (*arbolesRadio)[i]->getNombreComun()
+                        << " - " << (*arbolesRadio)[i]->getNombreDistrito() << endl;
             }
 
-            /*
+
             std::cout << "\nAPARTADO 2: BUSCAR POR ID" << std::endl;
             std::vector<std::string> ids = {"5231690", "5231639", "5231684", "10056244"};
             std::vector<Arbol> buscados; //Copia porque algunos se borran después
@@ -162,16 +162,23 @@ int main() {
 
             std::cout << "\nAPARTADO 3: BORRAR ÁRBOLES QUEMADOS DE PARQUE LABORATORIO DE CULTIVO IN VITRO" << std::endl;
             string nombreParque = "LABORATORIO DE CULTIVO IN VITRO";
-            int totaArboles_antes = control.gettreename().size();
+            int totaArboles_antes = control.get_tree_name().size();
             Parque pq_antes = *control.buscarParque(nombreParque);
-            for (auto arb: pq_antes.get_contains()) {
-                control.borrarArbol(arb->getAssetNum());
+            Arbol *arbol;
+            int size = totaArboles_antes;
+            for (int i =0;  i < pq_antes.get_contenedor().size(); i++) {
+                arbol = pq_antes.get_contenedor()[i];
+                if(arbol) {
+                    control.borrarArbol(arbol->getAssetNum());
+                    size--;
+                }
             }
             Parque *pq_despues = control.buscarParque(nombreParque);
-            std::cout << "\tParque antes: " << pq_antes.get_contains().size() << std::endl;
-            std::cout << "\tParque despues: " << pq_despues->get_contains().size() << std::endl;
+            std::cout << "\tParque antes: " << pq_antes.get_contenedor().size() << std::endl;
+            std::cout << "\tParque despues: " << pq_despues->get_contenedor().size() << std::endl;
             std::cout << "\tControl antes: " << totaArboles_antes << std::endl;
-            std::cout << "\tControl despues: " << control.gettreename().size() << std::endl;
+            std::cout << "\tControl despues: " << size << std::endl;
+
 
             std::cout << "\nAPARTADO 4: VOLVER A BUSCAR ÁRBOLES" << std::endl;
             for (std::string id: ids) {
@@ -186,8 +193,8 @@ int main() {
             std::cout << "\nAPARTADO 5: REEMPLAZAR ÁRBOLES BORRADOS" << std::endl;
             //Solo insertará los que no estén
             for (Arbol arbol: buscados) {
-                arbol.set_nbre_distrito("Repoblado");
-                control.insertarArbol(arbol);
+                arbol.set_nombre_distrito("Repoblado");
+                control.insertaArbol(arbol);
             }
 
             //Volver a buscarlos depués de insertarlos
@@ -207,7 +214,7 @@ int main() {
 
         //Ejercicio de parejas
         {
-            cout << "\nEJERCICIO DE PAREJAS" << endl;
+         /*   cout << "\nEJERCICIO DE PAREJAS" << endl;
             const string RETIRO = "JARDINES DEL BUEN RETIRO";
 
             cout << "APARTADO 1: CRECIMIENTO DE LOS ÁRBOLES DEL RETIRO" << endl;

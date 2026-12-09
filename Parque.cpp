@@ -185,6 +185,19 @@ void Parque::ordenaArboles() {
         });
 }
 
+bool Parque::borrarArbol(const Arbol &a) {
+    vector<Arbol*>::iterator it = this->contenedor.begin();
+
+
+    for(; it != this->contenedor.end(); it++) {
+        if( (*it)->getAssetNum()  == a.getAssetNum() ) {
+            this->contenedor.erase(it);
+            return true;
+        }
+    }
+    return false;
+}
+
 /**
  * @brief Obtiene la especie más común (con más ejemplares) del parque.
  *

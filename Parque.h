@@ -37,6 +37,8 @@ public:
     vector<Arbol*>& get_contenedor();
     void ordenaArboles();
 
+    bool borrarArbol(const Arbol &a);
+
     Especie* especieMasComun() const;
 };
 
