@@ -567,7 +567,6 @@ void ControlParques::borrarArbol(const string &assNum) {
 		 this->treeName.erase(it);
 		cout << "Arbol " << assNum << " eliminado del multimapa " << endl;
 
-		cout << "size " << this->treeName.size();
 	}
 
 	//eliminamos de tabla hash
