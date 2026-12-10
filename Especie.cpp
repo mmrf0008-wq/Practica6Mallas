@@ -8,14 +8,15 @@
 
 
 /**
- *	Obtiene el codigo de especie
- * @return codigo de especie
+ * @brief Obtiene el código identificador de la especie.
+ * @return string Código de la especie.
  */
 string Especie::get_codigo_especie() const { return this->codigoEspecie; }
 
 /**
- *	 establece el codigo de especie
- * @param codigo_especie, cadena no nula
+ * @brief Establece el código identificador de la especie.
+ * @param codigo_especie Cadena no vacía con el nuevo código de especie.
+ * @throws std::invalid_argument Si la cadena proporcionada está vacía.
  */
 void Especie::set_codigo_especie(const string &codigo_especie) {
 
@@ -26,14 +27,15 @@ void Especie::set_codigo_especie(const string &codigo_especie) {
 }
 
 /**
- *	obtiene nombre comun de la especie
- * @return cadena
+ * @brief Obtiene el nombre común de la especie.
+ * @return string Nombre común de la especie.
  */
 string Especie::get_nombre_comun() const {return this->nombreComun;}
 
 /**
- *	Establece el nombre comun de la especie
- * @param nombre_comun cadena no nula
+ * @brief Establece el nombre común de la especie.
+ * @param nombre_comun Cadena no vacía con el nuevo nombre común.
+ * @throws std::invalid_argument Si la cadena proporcionada está vacía.
  */
 void Especie::set_nombre_comun(const string &nombre_comun) {
 	if(nombre_comun.empty()) {
@@ -43,14 +45,15 @@ void Especie::set_nombre_comun(const string &nombre_comun) {
 }
 
 /**
- * obtiene nombre cientifico
- * @return cadena
+ * @brief Obtiene el nombre científico de la especie.
+ * @return string Nombre científico de la especie.
  */
 string Especie::get_nombre_cientifico() const {return this->nombreCientifico;}
 
 /**
- * establece nombre cientifico de la especie
- * @param nombre_cientifico cadena no nula
+ * @brief Establece el nombre científico de la especie.
+ * @param nombre_cientifico Cadena no vacía con el nuevo nombre científico.
+ * @throws std::invalid_argument Si la cadena proporcionada está vacía.
  */
 void Especie::set_nombre_cientifico(const string &nombre_cientifico) {
 	if(nombre_cientifico.empty()) {
@@ -61,7 +64,7 @@ void Especie::set_nombre_cientifico(const string &nombre_cientifico) {
 
 /**
  * @brief Obtiene el tipo de planta de la especie.
- * @return Cadena de texto con el tipo de planta.
+ * @return TipoPlanta Valor enumerado correspondiente al tipo de planta.
  */
 TipoPlanta Especie::get_tipo_planta() const {
 	return this->tipo_planta_;
@@ -69,7 +72,7 @@ TipoPlanta Especie::get_tipo_planta() const {
 
 /**
  * @brief Modifica el tipo de planta de la especie.
- * @param tipo_planta Cadena de texto con el nuevo tipo de planta.
+ * @param tipo_planta Nuevo valor enumerado de TipoPlanta.
  */
 void Especie::set_tipo_planta(const TipoPlanta &tipo_planta) {
 
@@ -79,7 +82,8 @@ void Especie::set_tipo_planta(const TipoPlanta &tipo_planta) {
 /**
  * @brief Compara si la especie actual es igual a otra.
  * @param arr Especie con la que se realiza la comparación.
- * @return true si coinciden en dirección de memoria o código de especie; false en caso contrario.
+ * @return true Si coinciden en dirección de memoria o código de especie.
+ * @return false En caso contrario.
  */
 bool Especie::operator==(const Especie &arr) {
       if(this == &arr) {                        //son el mismo objeto
@@ -94,9 +98,10 @@ bool Especie::operator==(const Especie &arr) {
 }
 
 /**
- * @brief Determina si la especie actual es menor que otra basándose en el código de especie.
+ * @brief Determina si la especie actual es menor que otra basándose en el orden lexicográfico de su código.
  * @param arr Especie con la que se realiza la comparación.
- * @return true si el código de la especie actual es menor que el de 'arr'; false en caso contrario.
+ * @return true Si el código de la especie actual es menor que el de 'arr'.
+ * @return false En caso contrario.
  */
 bool Especie::operator<(const Especie &arr) {
       if(this->codigoEspecie < arr.codigoEspecie) {
@@ -112,7 +117,7 @@ bool Especie::operator<(const Especie &arr) {
  * @param nombreComun Nombre común de la especie.
  * @param nombreCientifico Nombre científico de la especie.
  * @param tipoPlanta Tipo de planta de la especie.
- * @throw std::invalid_argument Si el código introducido tiene una longitud menor a 2 caracteres.
+ * @throws std::invalid_argument Si el código introducido tiene una longitud menor a 2 caracteres.
  */
 Especie::Especie(const string &cod, const string &nombreComun, const string &nombreCientifico,
 				 const TipoPlanta &tipoPlanta) {
@@ -129,7 +134,7 @@ Especie::Especie(const string &cod, const string &nombreComun, const string &nom
 }
 
 /**
- * @brief Constructor por defecto de la clase Especie.
+ * @brief Constructor por defecto de la clase Especie. Inicializa los atributos vacíos y el tipo a NONE.
  */
 Especie::Especie() {
 	this->codigoEspecie="";
@@ -153,7 +158,7 @@ void Especie::mostrarInfo() {
 /**
  * @brief Convierte un valor de TipoPlanta a su representación en texto en mayúsculas.
  * @param p Tipo de planta a convertir.
- * @return Cadena con el nombre legible del tipo de planta.
+ * @return string Cadena con el nombre legible del tipo de planta, o cadena vacía si es NONE.
  */
 string Especie::tptostring(const TipoPlanta &p) {
 	if (p == TipoPlanta::ARBUSTO) return "ARBUSTO";
@@ -172,8 +177,8 @@ string Especie::tptostring(const TipoPlanta &p) {
 
 /**
  * @brief Convierte una cadena de texto a su valor correspondiente de TipoPlanta.
- * @param texto Cadena a convertir.
- * @return Enumerado TipoPlanta asignado.
+ * @param texto Cadena de texto a interpretar.
+ * @return TipoPlanta Valor enumerado asignado (TipoPlanta::NONE si está vacía o no coincide).
  */
 TipoPlanta Especie::stringtotp(const string &texto) {
 		if (texto == "ARBUSTO")              return TipoPlanta::ARBUSTO;
@@ -191,7 +196,7 @@ TipoPlanta Especie::stringtotp(const string &texto) {
 }
 
 /**
- * @brief Destructor de la clase Especie.
+ * @brief Destructor de la clase Especie. Limpia los atributos del objeto.
  */
 Especie::~Especie() {
 	this->codigoEspecie ="";
@@ -200,8 +205,8 @@ Especie::~Especie() {
 	this->tipo_planta_ = TipoPlanta::NONE;
 }
 /**
- * @brief Constructor parametrizado.
- * @param cod Código de la especie.
+ * @brief Constructor parametrizado básico.
+ * @param cod Código identificador de la especie.
  * @param nombre Nombre común de la especie.
  */
 Especie::Especie(const string &cod, const string &nombre) {
@@ -210,8 +215,8 @@ Especie::Especie(const string &cod, const string &nombre) {
 }
 
 /**
- * @brief Constructor de copia.
- * @param arr Objeto Especie a copiar.
+ * @brief Constructor de copia de la clase Especie.
+ * @param arr Objeto Especie original desde el cual se copiarán los atributos.
  */
 Especie::Especie(const Especie &arr) {
 	this->codigoEspecie = arr.get_codigo_especie();

@@ -91,6 +91,13 @@ public:
     Arbol* buscarArbolCercano(CajaNido &caja, const float &distancia);
 
     vector<Arbol *> *buscarArbolesRadio(const float &radio, const Arbol &arbol);
+
+    //Métodos Parejas Practica 6
+    vector<Arbol *> *crecimientoEspecie(const string &nombreParque, const string &nombreComun, float altura,
+                                        float envergadura);
+    Arbol *arbolMasAltoParque(const string &nombreParque);
+    vector<Arbol *> arbolesAlrededor(Arbol *centro, float radio);
+    unsigned int contarEspeciesArboles(const vector<Arbol*> &arboles);
 };
 
 

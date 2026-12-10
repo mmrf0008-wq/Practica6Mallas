@@ -70,6 +70,13 @@ float UTM::distancia2(const UTM &otra) {
     return (dx * dx) + (dy * dy);
 }
 
+/**
+ * @brief Sobrecarga del operador de igualdad para comparar dos coordenadas UTM.
+ * @param lhs Primera coordenada UTM a comparar (operando izquierdo).
+ * @param rhs Segunda coordenada UTM a comparar (operando derecho).
+ * @return true Si ambas coordenadas tienen exactamente los mismos valores en X e Y.
+ * @return false En caso contrario.
+ */
 bool operator==(const UTM &lhs, const UTM &rhs) {
 
   return lhs.x == rhs.x

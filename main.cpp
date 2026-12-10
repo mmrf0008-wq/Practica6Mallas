@@ -28,17 +28,17 @@ void mostrarCoordenadas(const UTM &coord) {
  * @brief Muestra el antes y el después de los 10 primeros árboles de crecimientoEspecie()
  * @param antes copia de los árboles con sus datos antes del cambio
  */
-void mostrarCrecimiento(ControlParques &control, const string &nbreComun, const vector<Arbol> &antes) {
-  /*  cout << "\t" << nbreComun << ": " << antes.size() << " ejemplares actualizados" << endl;
+void mostrarCrecimiento(ControlParques &control, const string &nbreComun, vector<Arbol*> *antes) {
+    cout << "\t" << nbreComun << ": " << antes->size() << " ejemplares actualizados" << endl;
     cout << fixed << setprecision(2);
-    for (size_t i = 0; i < antes.size() && i < 10; ++i) {
-        Arbol viejo = antes[i];
-        Arbol *nuevo = control.buscarArbol(viejo.getAssetNum());
-        cout << "\t\t" << viejo.getAssetNum()
-                << "   altura: " << viejo.get_altura() << " -> " << nuevo->get_altura()
-                << "   perímetro: " << viejo.getPerimetro() << " -> " << nuevo->getPerimetro() << endl;
+    for (size_t i = 0; i < antes->size() && i < 10; ++i) {
+        Arbol *viejo = (*antes)[i];
+        Arbol *nuevo = control.buscarArbol(viejo->getAssetNum());
+        cout << "\t\t" << viejo->getAssetNum()
+                << "   altura: " << viejo->get_altura() << " -> " << nuevo->get_altura()
+                << "   perímetro: " << viejo->getPerimetro() << " -> " << nuevo->getPerimetro() << endl;
     }
-    cout << defaultfloat << setprecision(6);*/
+    cout << defaultfloat << setprecision(6);
 }
 
 void programaPrueba1(ControlParques &control) {
@@ -223,16 +223,16 @@ int main() {
 
         //Ejercicio de parejas
         {
-           /* cout << "\nEJERCICIO DE PAREJAS" << endl;
+            cout << "\nEJERCICIO DE PAREJAS" << endl;
             const string RETIRO = "JARDINES DEL BUEN RETIRO";
 
             cout << "APARTADO 1: CRECIMIENTO DE LOS ÁRBOLES DEL RETIRO" << endl;
             const string CASTANO = "Castaño de indias";
-            vector<Arbol> castanos = control.crecimientoEspecie(RETIRO, CASTANO, 3, 5);
+            vector<Arbol*> *castanos = control.crecimientoEspecie(RETIRO, CASTANO, 3, 5);
             mostrarCrecimiento(control, CASTANO, castanos);
 
             const string PLATANO = "Plátano de sombra/Platanus x hybrida";
-            vector<Arbol> platanos = control.crecimientoEspecie(RETIRO, PLATANO, 8, 7);
+            vector<Arbol*> *platanos = control.crecimientoEspecie(RETIRO, PLATANO, 8, 7);
             mostrarCrecimiento(control, PLATANO, platanos);
 
             cout << "\nAPARTADO 2: ÁRBOLES ALREDEDOR DEL MÁS ALTO DEL RETIRO" << endl;

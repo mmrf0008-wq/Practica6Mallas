@@ -75,6 +75,11 @@ public:
 
     UTM getCoordenadas() const;
 
+    //Métodos de parejas Practica 6
+    float getAltura() const;
+    void setAltura(const float &altura);
+    float getPerimetro() const;
+    void setPerimetro(const float &altura);
 };
 
 #endif //PRACTICA2_EEDD_ARBOL_H

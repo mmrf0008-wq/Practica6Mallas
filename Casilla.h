@@ -26,6 +26,12 @@ public:
 
 };
 
+/**
+ * @brief Busca un elemento específico dentro de la lista de puntos de la casilla.
+ * @tparam T Tipo de dato almacenado en la casilla (debe soportar el operador de igualdad ==).
+ * @param dato Referencia constante al elemento que se desea localizar.
+ * @return T* Puntero al elemento encontrado dentro de la lista, o nullptr (0) si no existe.
+ */
 template<typename T>
 T *Casilla<T>::buscar(const T& dato){
     typename list<T>::iterator it;
@@ -37,6 +43,13 @@ T *Casilla<T>::buscar(const T& dato){
     return 0;
 }
 
+/**
+ * @brief Elimina la primera ocurrencia de un elemento específico de la lista de la casilla.
+ * @tparam T Tipo de dato almacenado en la casilla (debe soportar el operador de igualdad ==).
+ * @param dato Referencia constante al elemento que se desea eliminar.
+ * @return true Si el elemento fue encontrado y eliminado con éxito.
+ * @return false Si el elemento no se encontraba en la casilla.
+ */
 template<typename T>
 bool Casilla<T>::borrar(const T& dato){
     typename list<T>::iterator it;

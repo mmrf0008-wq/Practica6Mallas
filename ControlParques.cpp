@@ -11,14 +11,14 @@
 #include "LectorCSV.h"
 
 /**
- * @brief Constructor parametrizado de ControlParques. Carga especies, parques, árboles y cajas nido desde ficheros CSV.
+ * @brief Constructor parametrizado de ControlParques. Carga especies, parques, árboles y cajas nido desde ficheros CSV, inicializa la malla regular y asocia los nidos.
  * @param nomFichEspecies Ruta del fichero CSV con los datos de las especies.
  * @param nomFichParques Ruta del fichero CSV con los datos de los parques.
  * @param nomFicheroArboles Ruta del fichero CSV con los datos de los árboles.
  * @param nomFicheroNido Ruta del fichero CSV con los datos de las cajas nido.
  * @param factorCarga Factor de carga inicial para la tabla hash de árboles.
- * @throw std::invalid_argument Si los nombres de ficheros de especies o parques están vacíos.
- * @throw std::runtime_error Si ocurre algún error al abrir o leer cualquiera de los ficheros CSV.
+ * @throws std::invalid_argument Si los nombres de ficheros de especies o parques están vacíos.
+ * @throws std::runtime_error Si ocurre algún error al abrir o leer cualquiera de los ficheros CSV.
  */
 ControlParques::ControlParques(const string &nomFichEspecies, const string &nomFichParques, const string &nomFicheroArboles, const string &nomFicheroNido
 	, float factorCarga ) {
@@ -97,7 +97,7 @@ ControlParques::~ControlParques() {
 /**
  * @brief Busca un parque por su nombre exacto.
  * @param nombre Nombre del parque a buscar.
- * @return Puntero al objeto Parque si se encuentra, o nullptr en caso contrario.
+ * @return Parque* Puntero al objeto Parque si se encuentra, o nullptr en caso contrario.
  */
 Parque * ControlParques::buscarParque(const string &nombre) {
 	for(map<int,Parque>::iterator i = this->parques.begin(); i != this->parques.end(); i++) {
@@ -111,7 +111,7 @@ Parque * ControlParques::buscarParque(const string &nombre) {
 /**
  * @brief Obtiene un listado de especies cuyo nombre científico contiene la subcadena indicada.
  * @param cadena Subcadena a buscar dentro del nombre científico.
- * @return Referencia a un vector dinámico con las especies que coinciden.
+ * @return vector<Especie>& Referencia a un vector dinámico con las especies que coinciden.
  */
 vector<Especie> & ControlParques::listadoEspecieSubNombre(const string &cadena) {
 
@@ -126,7 +126,7 @@ vector<Especie> & ControlParques::listadoEspecieSubNombre(const string &cadena) 
 
 /**
  * @brief Devuelve el mapa de especies/variantes cargadas en el sistema.
- * @return Referencia al mapa de especies indexado por nombre.
+ * @return map<string, Especie>& Referencia al mapa de especies indexado por nombre.
  */
 map<string, Especie> & ControlParques::getVariantes() {
 	return this->variantes;
@@ -134,7 +134,7 @@ map<string, Especie> & ControlParques::getVariantes() {
 
 /**
  * @brief Devuelve el mapa de parques cargados en el sistema.
- * @return Referencia al mapa de parques indexado por su identificador numérico.
+ * @return map<int, Parque>& Referencia al mapa de parques indexado por su identificador numérico.
  */
 map<int,Parque> & ControlParques::getparques() {
 	return this->parques;
@@ -142,7 +142,7 @@ map<int,Parque> & ControlParques::getparques() {
 
 /**
  * @brief Devuelve la tabla hash que almacena todos los árboles.
- * @return Referencia a la estructura ThashArbol de árboles.
+ * @return ThashArbol& Referencia a la estructura ThashArbol de árboles.
  */
 ThashArbol & ControlParques::getArboles() {
 	return this->arboles;
@@ -151,7 +151,7 @@ ThashArbol & ControlParques::getArboles() {
 /**
  * @brief Busca un árbol en la tabla hash a partir de su número de activo (AssetNum).
  * @param asnum Cadena con el identificador único del árbol.
- * @return Puntero al Arbol encontrado, o nullptr si no existe.
+ * @return Arbol* Puntero al Arbol encontrado, o nullptr si no existe.
  */
 Arbol *ControlParques::buscarArbol(const string &asnum) {
 	Arbol *a = this->arboles.buscar(djb2(asnum.c_str()));
@@ -177,7 +177,7 @@ void ControlParques::eliminarParque(const string &nombre) {
 /**
  * @brief Ordena y devuelve los árboles pertenecientes a un parque concreto.
  * @param nombre_parque Nombre del parque del cual obtener los árboles.
- * @return Puntero al vector de punteros a Arbol del parque, o nullptr si el parque no existe.
+ * @return vector<Arbol*>* Puntero al vector de punteros a Arbol del parque, o nullptr si el parque no existe.
  */
 vector<Arbol*> * ControlParques::listaArbolesParque(const string &nombre_parque) {
 
@@ -195,8 +195,8 @@ vector<Arbol*> * ControlParques::listaArbolesParque(const string &nombre_parque)
  * @brief Busca todos los árboles cuyos identificadores numéricos estén dentro de un rango [asNumMin, asNumMax].
  * @param asNumMin Límite inferior del rango de búsqueda (en formato cadena).
  * @param asNumMax Límite superior del rango de búsqueda (en formato cadena).
- * @return Referencia a un vector dinámico con los punteros a los árboles encontrados.
- * @throw std::invalid_argument Si la cota inferior es mayor que la superior.
+ * @return vector<Arbol*>& Referencia a un vector dinámico con los punteros a los árboles encontrados.
+ * @throws std::invalid_argument Si la cota inferior es mayor que la superior.
  */
 vector<Arbol *> & ControlParques::buscarArbolesRango(const string &asNumMin, const string &asNumMax) {
 	vector<Arbol*> *nuevo = new vector<Arbol *>;
@@ -217,7 +217,7 @@ vector<Arbol *> & ControlParques::buscarArbolesRango(const string &asNumMin, con
 }
 /**
  * @brief Busca el árbol de mayor altura entre todos los parques registrados.
- * @return Puntero al Arbol más alto encontrado, o nullptr si no hay árboles.
+ * @return Arbol* Puntero al Arbol más alto encontrado, o nullptr si no hay árboles.
  */
 Arbol *ControlParques::getArbolMasAlto() {
 
@@ -233,7 +233,10 @@ Arbol *ControlParques::getArbolMasAlto() {
 	}
 	return encontrado; 
 }
-
+/**
+ * @brief Devuelve el número total de árboles indexados en el multimapa treeName.
+ * @return int Cantidad de elementos en treeName.
+ */
 int ControlParques::getTamTreeName() {
 	return this->treeName.size();
 }
@@ -242,7 +245,8 @@ int ControlParques::getTamTreeName() {
  * @brief Comprueba si un tipo de planta ya se encuentra dentro de un vector dado.
  * @param tipo_planta Tipo de planta a comprobar.
  * @param tipos Vector de tipos de planta donde realizar la búsqueda.
- * @return true si el tipo ya está en el vector, false en caso contrario.
+ * @return true Si el tipo ya está en el vector.
+ * @return false Si el tipo no se encuentra en el vector.
  */
 bool ControlParques::buscar_tipo_planta(const TipoPlanta &tipo_planta,  vector<TipoPlanta> tipos) {
 	for(int i =0; i < tipos.size(); i++) {
@@ -256,7 +260,7 @@ bool ControlParques::buscar_tipo_planta(const TipoPlanta &tipo_planta,  vector<T
 /**
  * @brief Cuenta cuántas especies distintas hay en un parque determinado.
  * @param nombreparque Nombre del parque a consultar.
- * @return Número de especies distintas en el parque (0 si el parque no existe).
+ * @return unsigned int Número de especies distintas en el parque (0 si el parque no existe).
  */
 unsigned int ControlParques::contarEspecies(const string &nombreparque) {
 	Parque *p = buscarParque(nombreparque);
@@ -266,7 +270,7 @@ unsigned int ControlParques::contarEspecies(const string &nombreparque) {
 
 /**
  * @brief Cuenta el número total de tipos de planta distintos (excluyendo NONE) presentes en todos los parques.
- * @return Cantidad de tipos de planta diferentes encontrados.
+ * @return unsigned int Cantidad de tipos de planta diferentes encontrados.
  */
 unsigned int ControlParques::contarTipos() {
 
@@ -286,7 +290,7 @@ unsigned int ControlParques::contarTipos() {
 /**
  * @brief Obtiene una lista con los parques que contienen al menos un árbol del nombre común indicado.
  * @param nombre_comun Nombre común del árbol a buscar.
- * @return Puntero a una lista dinámica de objetos Parque, o nullptr si no se encuentra ninguno.
+ * @return list<Parque>* Puntero a una lista dinámica de objetos Parque, o nullptr si no se encuentra ninguno.
  */
 list<Parque>* ControlParques::listarParqueArbol(string nombre_comun) {
 
@@ -312,7 +316,7 @@ list<Parque>* ControlParques::listarParqueArbol(string nombre_comun) {
 /**
  * @brief Busca todos los árboles cuyo nombre común coincida exactamente con el especificado.
  * @param nombre_comun Nombre común exacto a buscar.
- * @return Puntero a un vector dinámico con copias de los árboles encontrados, o nullptr si no hay coincidencias.
+ * @return vector<Arbol*>* Puntero a un vector dinámico con copias de los árboles encontrados, o nullptr si no hay coincidencias.
  */
 vector<Arbol *>* ControlParques::buscarArbolNombreComun(string nombre_comun) {
 	vector<Arbol*> *encontrados = new vector<Arbol *>();
@@ -329,7 +333,7 @@ vector<Arbol *>* ControlParques::buscarArbolNombreComun(string nombre_comun) {
 /**
  * @brief Busca árboles cuya primera palabra del nombre común coincida con la cadena dada.
  * @param ncomun Primera palabra del nombre común a buscar.
- * @return Puntero a un vector dinámico con copias de los árboles encontrados, o nullptr si no hay coincidencias.
+ * @return vector<Arbol*>* Puntero a un vector dinámico con copias de los árboles encontrados, o nullptr si no hay coincidencias.
  */
 vector<Arbol*> *ControlParques::buscarArbolNombreComunComienzo(string ncomun) {
 
@@ -352,7 +356,7 @@ vector<Arbol*> *ControlParques::buscarArbolNombreComunComienzo(string ncomun) {
 /**
  * @brief Cuenta el número total de árboles ubicados en un barrio específico.
  * @param num_barrio Número identificador del barrio.
- * @return Cantidad de árboles en dicho barrio.
+ * @return int Cantidad de árboles en dicho barrio.
  */
 int ControlParques::contarArbolesBarrio(int num_barrio) {
 
@@ -370,7 +374,7 @@ int ControlParques::contarArbolesBarrio(int num_barrio) {
 /**
  * @brief Determina cuál es la especie más frecuente dentro de un parque concreto.
  * @param nombreParque Nombre del parque a analizar.
- * @return Puntero a la Especie más común en ese parque, o nullptr si el parque no existe.
+ * @return Especie* Puntero a la Especie más común en ese parque, o nullptr si el parque no existe.
  */
 Especie * ControlParques::especieMasComunEnParque(const string &nombreParque) {
 
@@ -384,7 +388,7 @@ Especie * ControlParques::especieMasComunEnParque(const string &nombreParque) {
 /**
  * @brief Calcula el código hash de una cadena de caracteres utilizando el algoritmo djb2.
  * @param str Cadena de caracteres terminada en nulo a dispersar.
- * @return Valor hash de tipo unsigned long generado.
+ * @return unsigned long Valor hash generado.
  */
 unsigned long ControlParques::djb2(const char *str) {
 	unsigned long hash = 5381;
@@ -392,9 +396,10 @@ unsigned long ControlParques::djb2(const char *str) {
 	while (c = *str++) hash = ((hash << 5) + hash) + c; /* hash * 33 + c */
 	return hash;
 }
+
 /**
  * @brief Devuelve la cantidad total de cajas nido cargadas en el sistema.
- * @return Número de cajas nido almacenadas.
+ * @return unsigned int Número de cajas nido almacenadas.
  */
 unsigned int ControlParques::getTamNidos() const {
 	return nidos.size();
@@ -404,7 +409,7 @@ unsigned int ControlParques::getTamNidos() const {
  * @brief Busca árboles que pertenezcan a un nombre común y a un número de distrito concretos.
  * @param nombreComun Nombre común del árbol.
  * @param numDistrito Número identificador del distrito.
- * @return Puntero a una lista dinámica de punteros a Arbol que cumplen ambas condiciones.
+ * @return list<Arbol*>& Referencia a una lista de punteros a Arbol que cumplen ambas condiciones.
  */
 list<Arbol *> &ControlParques::buscarArbolesPorEspecieYDistrito(const string &nombreComun, int numDistrito) {
 	list<Arbol *> lista ;
@@ -420,7 +425,7 @@ list<Arbol *> &ControlParques::buscarArbolesPorEspecieYDistrito(const string &no
 /**
  * @brief Devuelve todos los árboles del distrito indicado que tengan al menos una caja nido asociada.
  * @param ndistrito Nombre del distrito a consultar.
- * @return Conjunto (std::set) de punteros a los árboles con caja nido en ese distrito.
+ * @return set<Arbol*>* Conjunto dinámico de punteros a los árboles con caja nido en ese distrito.
  */
 set<Arbol *> *ControlParques::arbolesCajaDistrito(const string &ndistrito) {
 	set<Arbol*> *arbolesConCaja = new set<Arbol *>();
@@ -436,7 +441,7 @@ set<Arbol *> *ControlParques::arbolesCajaDistrito(const string &ndistrito) {
 
 /**
  * @brief Cuenta cuántas cajas nido están actualmente asociadas a algún árbol.
- * @return Cantidad de cajas nido instaladas en árboles.
+ * @return unsigned int Cantidad de cajas nido instaladas en árboles.
  */
 unsigned int ControlParques::contarCajasEnArbol() {
 	unsigned int contador = 0;
@@ -453,7 +458,7 @@ unsigned int ControlParques::contarCajasEnArbol() {
 /**
  * @brief Devuelve todas las cajas nido ubicadas en el distrito indicado.
  * @param nbre_distrito Nombre del distrito a consultar.
- * @return Vector de punteros a las cajas nido ubicadas en dicho distrito.
+ * @return vector<CajaNido*>* Vector dinámico de punteros a las cajas nido ubicadas en dicho distrito.
  */
 vector<CajaNido *> *ControlParques::cajasEnDistrito(const string &nbre_distrito) {
 	vector<CajaNido*> *vectorNidos = new vector<CajaNido *>();
@@ -477,7 +482,9 @@ void ControlParques::mostrarEstadoTabla() {
 	cout << "Factor de carga de la tabla: " << arboles.factorCarga() << endl;
 	cout << "Tamanio de la tabla: " << arboles.tamTabla() << endl;
 }
-
+/**
+ * @brief Inserta todos los árboles almacenados en treeName dentro de la malla espacial (grid).
+ */
 void ControlParques::insertarArbolesMalla() {
 
 	multimap<string, Arbol*>::iterator it = this->treeName.begin();
@@ -489,12 +496,15 @@ void ControlParques::insertarArbolesMalla() {
 
 /**
  * @brief Devuelve el tamaño físico actual de la tabla hash de árboles.
- * @return Capacidad total de la tabla hash.
+ * @return unsigned int Capacidad total de la tabla hash.
  */
 unsigned int ControlParques::getTamTabla() {
 	return arboles.tamTabla();
 }
-
+/**
+ * @brief Inserta un nuevo árbol en todas las estructuras de datos del sistema (multimapa, malla regular y tabla hash).
+ * @param ar Objeto Arbol constante a insertar.
+ */
 void ControlParques::insertaArbol(const Arbol &ar) {
 
 	Arbol *a = new Arbol(ar);
@@ -503,9 +513,8 @@ void ControlParques::insertaArbol(const Arbol &ar) {
 	this->grid.insertar(a->getCoordenadas().getx(), a->getCoordenadas().gety(), a);
 	this->arboles.insertar(djb2(a->getAssetNum().c_str()),*a);
 }
-
 /**
- * @brief Asigna cada caja nido a su árbol más cercano si la distancia al cuadrado entre ambos es menor a 100.
+ * @brief Asigna cada caja nido a su árbol más cercano si la distancia entre ambos es menor o igual a 100 unidades.
  */
 void ControlParques::asginarNidosArboles() {
 
@@ -517,18 +526,18 @@ void ControlParques::asginarNidosArboles() {
 	}
 }
 
-
 /**
  * @brief Obtiene un puntero a la caja nido situada en la posición indicada del vector.
  * @param i Índice de la caja nido en el contenedor.
- * @return Puntero al objeto CajaNido correspondiente.
+ * @return CajaNido* Puntero al objeto CajaNido correspondiente.
  */
 CajaNido * ControlParques::getNido(int i) {
 	return &this->nidos[i];
 }
+
 /**
  * @brief Obtiene el conjunto de parques que tienen al menos un árbol con una caja nido asignada.
- * @return Puntero a un std::set dinámico con los punteros a los parques correspondientes.
+ * @return set<Parque*>* Puntero a un std::set dinámico con los punteros a los parques correspondientes.
  */
 set<Parque *> *ControlParques::parquesConCajaNido() {
 	set<Parque*> *aux = new set<Parque *>();
@@ -545,18 +554,34 @@ set<Parque *> *ControlParques::parquesConCajaNido() {
 	return aux;
 }
 
+/**
+ * @brief Devuelve una referencia a la malla regular espacial de árboles.
+ * @return MallaRegular<Arbol*>& Referencia a la estructura MallaRegular.
+ */
 MallaRegular<Arbol *>& ControlParques::getGrid() {
 	return this->grid;
 }
 
+/**
+ * @brief Redimensiona y redispersa la tabla hash de árboles al nuevo tamaño indicado.
+ * @param tam Nuevo tamaño físico deseado para la tabla hash.
+ */
 void ControlParques::redispersar(unsigned int tam) {
 	this->arboles.redispersar(tam);
 }
 
+/**
+ * @brief Devuelve una copia del multimapa que indexa los árboles por nombre.
+ * @return std::multimap<string, Arbol*> Copia del contenedor treeName.
+ */
 std::multimap<string, Arbol *> ControlParques::get_tree_name() const {
 	return treeName;
 }
 
+/**
+ * @brief Elimina un árbol de todas las estructuras del sistema (multimapa, tabla hash, malla espacial y parque asociado).
+ * @param assNum Identificador único (AssetNum) del árbol a eliminar.
+ */
 void ControlParques::borrarArbol(const string &assNum) {
 
 	Arbol *a = this->arboles.buscar(djb2(assNum.c_str()));
@@ -585,10 +610,10 @@ void ControlParques::borrarArbol(const string &assNum) {
 }
 
 /**
- * llamado por el constructor, encuentra si existe, el arbol mas cernano y asocia los nidos a arboles en caso de que existan
- * @param caja
- * @param distancia
- * @return
+ * @brief Busca el árbol más cercano a una caja nido dentro de un radio máximo determinado.
+ * @param caja Referencia a la CajaNido desde la cual se mide la distancia.
+ * @param distancia Radio máximo de búsqueda.
+ * @return Arbol* Puntero al árbol más cercano dentro del radio, o nullptr si no existe ninguno.
  */
 Arbol * ControlParques::buscarArbolCercano(CajaNido &caja, const float &distancia) {
 
@@ -612,10 +637,10 @@ Arbol * ControlParques::buscarArbolCercano(CajaNido &caja, const float &distanci
 }
 
 /**
- * devuelve todos los arboles cercanos a otro arbol dada una distancia d
- * @param radio 
- * @param arbol 
- * @return 
+ * @brief Devuelve todos los árboles cercanos a un árbol de referencia dentro de un radio dado.
+ * @param radio Distancia máxima de búsqueda alrededor del árbol.
+ * @param arbol Árbol que actúa como centro de la búsqueda.
+ * @return vector<Arbol*>* Vector dinámico con los punteros a los árboles encontrados en el radio.
  */
 vector<Arbol *> *ControlParques::buscarArbolesRadio(const float &radio, const Arbol &arbol) {
 
@@ -626,6 +651,77 @@ vector<Arbol *> *ControlParques::buscarArbolesRadio(const float &radio, const Ar
 	return encontrados;
 	
 	
+}
+/**
+ * @brief Ajusta proporcionalmente la altura y el perímetro de los árboles de una especie concreta dentro de un parque.
+ * @param nombreParque Nombre del parque donde se encuentran los árboles.
+ * @param nombreComun Nombre común de la especie a modificar.
+ * @param altura Factor divisor para actualizar la altura de los árboles.
+ * @param envergadura Factor divisor para actualizar el perímetro de los árboles.
+ * @return vector<Arbol*>* Vector dinámico con los punteros a los árboles modificados.
+ */
+vector<Arbol *> *ControlParques::crecimientoEspecie(const string &nombreParque, const string &nombreComun, float altura,
+                                                    float envergadura) {
+	vector<Arbol*> *encontrados= new vector<Arbol*>();
+	Parque *parque = buscarParque(nombreParque);
+	if (parque) {
+		for (int i = 0; i < parque->get_contenedor().size(); i++) {
+			if (parque->get_contenedor()[i]->getEspecie()->get_nombre_comun() == nombreComun) {
+				parque->get_contenedor()[i]->setAltura(parque->get_contenedor()[i]->getAltura() / altura);
+				parque->get_contenedor()[i]->setPerimetro(parque->get_contenedor()[i]->getPerimetro() / envergadura);
+				encontrados->push_back(parque->get_contenedor()[i]);
+			}
+		}
+	}
+	return encontrados;
+}
+
+/**
+ * @brief Obtiene el árbol de mayor altura dentro de un parque específico.
+ * @param nombreParque Nombre del parque a consultar.
+ * @return Arbol* Puntero al árbol más alto del parque.
+ */
+Arbol* ControlParques::arbolMasAltoParque(const string &nombreParque) {
+	Parque *parque = buscarParque(nombreParque);
+	Arbol *arbol = parque->arbolMasAlto();
+	return arbol;
+}
+
+/**
+ * @brief Obtiene todos los árboles situados alrededor de un árbol central dentro de un radio dado.
+ * @param centro Puntero al árbol que actúa como centro de búsqueda.
+ * @param radio Radio de búsqueda alrededor del árbol central.
+ * @return vector<Arbol*> Vector con los punteros a los árboles encontrados en el entorno.
+ */
+vector<Arbol*> ControlParques::arbolesAlrededor(Arbol *centro, float radio) {
+	vector<Arbol*> estan;
+
+	if (centro) {
+		vector<Arbol*> *alrededor = buscarArbolesRadio(radio,*centro);
+		for (int i=0; i<alrededor->size(); i++) {
+			estan.push_back((*alrededor)[i]);
+		}
+	}
+
+	return estan;
+}
+
+/**
+ * @brief Cuenta cuántas especies distintas hay dentro de un vector dado de árboles.
+ * @param arboles Vector constante de punteros a Arbol a analizar.
+ * @return unsigned int Número de códigos de especie únicos encontrados.
+ */
+unsigned int ControlParques::contarEspeciesArboles(const vector<Arbol *> &arboles) {
+	set<string> especies;
+	if (!arboles.empty()) {
+		for (int i = 0; i < arboles.size(); i++) {
+		//	if (!especies.contains(arboles[i]->getCodigoEspecie())) { //la especie no esta en el conjunto
+				especies.insert(arboles[i]->getCodigoEspecie());
+		//	}
+		}
+	}
+	return   especies.size(); //dado que el conjunto solo tiene especies distintas sacamos el tam
+
 }
 
 

@@ -305,3 +305,19 @@ void Arbol::set_nombre_distrito(const string &nombre_distrito) {
 UTM Arbol::getCoordenadas() const {
     return coordenadas;
 }
+
+float Arbol::getAltura() const {
+    return altura;
+}
+
+void Arbol::setAltura(const float &altura) {
+    this->altura = altura;
+}
+
+float Arbol::getPerimetro() const {
+    return perimetro;
+}
+
+void Arbol::setPerimetro(const float &perimetro) {
+    this->perimetro = perimetro;
+}

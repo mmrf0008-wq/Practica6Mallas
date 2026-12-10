@@ -185,6 +185,12 @@ void Parque::ordenaArboles() {
         });
 }
 
+/**
+ * @brief Elimina un árbol del contenedor del parque buscando por su número de activo (AssetNum).
+ * @param a Referencia constante al árbol que se desea eliminar.
+ * @return true Si el árbol fue encontrado y eliminado del contenedor.
+ * @return false Si no se encontró ningún árbol con ese identificador en el parque.
+ */
 bool Parque::borrarArbol(const Arbol &a) {
     vector<Arbol*>::iterator it = this->contenedor.begin();
 
