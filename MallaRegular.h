@@ -20,12 +20,13 @@ private:
     float tamCasillaX; //tam real de cada casilla
     float tamCasillaY;
     int nDiv;
+    int tamLog;
 
     vector<vector<Casilla<T> > > malla;
     Casilla<T> *obtenerCasilla(float x, float y);
 public:
     MallaRegular();
-    MallaRegular(float aXMin, float aYMin, float aXMax, float aYMax, int nDiv);
+    MallaRegular(float aXMin, float aYMin, float aXMax, float aYMax, int nDiv=500);
     MallaRegular(const MallaRegular &orig);
     ~MallaRegular();
 
@@ -72,7 +73,7 @@ void MallaRegular<T>::insertar(float x, float y, const T& dato){
     if (!casilla || casilla->puntos.size() > 500) {
         throw out_of_range("[MallaRegular::insertar]: La casilla ya está completa o no existe");
     }
-
+    this->tamLog++;
     casilla->insertar(dato);
 }
 
@@ -99,24 +100,8 @@ unsigned int MallaRegular<T>::maxElementosPorCelda() {
 
 template<class T>
 float MallaRegular<T>::promedioElementosPorCelda() {    //Se puede utilizar para comprobar si en cada casilla hay menos de 500 arboles
-    float contador=0.0;
-
-    //calculamos cuantas columnas y filas tiene la malla
-    float nDivX = (this->xMax - this->xMin ) / this->tamCasillaX;
-    float nDivY = (this->yMax - this->yMin) / this->tamCasillaY;
-    float totalCasillas = nDivX * nDivY;
-
-    Casilla<T> *c;
-
-    for (float i = this->yMin ; i <= this->yMax; i = i + tamCasillaY) {
-        for(float j = this->xMin; j <= this->xMax; j = j + tamCasillaX) {
-            c= obtenerCasilla(j,i);
-            if(c && c->puntos.size() > 0) {
-                contador++;
-            }
-        }
-    }
-    return ( contador / totalCasillas);
+    float a = ((float)this->tamLog / (float)(nDiv*nDiv));
+    return a;
 }
 
 template<class T>
@@ -149,7 +134,7 @@ vector<T> *MallaRegular<T>::buscaRadio(float xCentro, float yCentro, float radio
     float rangoYmin = yCentro - radio;
 
     //verificamos que los valores no se salgan de la malla
-    if(rangoXmin < this->xMin) rangoXmin = this->xMin;
+    if(rangoXmin <= this->xMin) rangoXmin = this->xMin;
     if(rangoXmax > this->xMax) rangoXmax = this->xMax;
     if(rangoYmax > this->yMax) rangoYmax = this->yMax;
     if(rangoYmin < this->yMin) rangoYmin = this->yMin;
