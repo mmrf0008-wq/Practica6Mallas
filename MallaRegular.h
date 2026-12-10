@@ -139,10 +139,10 @@ vector<T> *MallaRegular<T>::buscaRadio(float xCentro, float yCentro, float radio
     double x_Min,x_Max,y_Min,y_Max,x1,y1;
     x1=xCentro;
     y1=yCentro;
-    x_Min=x1-(radio/111.1);
-    x_Max=x1+(radio/111.1);
-    y_Min=y1-(radio/111.1);
-    y_Max=y1+(radio/111.1);
+    x_Min=x1-(radio);
+    x_Max=x1+(radio);
+    y_Min=y1-(radio);
+    y_Max=y1+(radio);
     int t=0;
 
     for (double j=y_Min; j<=y_Max; j=j+tamCasillaY){

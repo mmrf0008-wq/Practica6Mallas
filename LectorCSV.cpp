@@ -390,12 +390,10 @@ bool LectorCSV::cargarNido(const string &ficheroNido, vector<CajaNido> &nidos, C
             ++filasDescartadas_;
             continue;
         }
-
         string distrito;
         string barrio;
         string ubicacion;
         UTM coordenadas;
-
 
         distrito = extraerCampo(linea, 0);
         barrio = extraerCampo(linea,1);

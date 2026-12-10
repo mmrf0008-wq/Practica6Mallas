@@ -99,14 +99,14 @@ int main() {
             }
 
             cout << "\nAPARTADO 4: DETALLE DE CINCO CAJAS NIDO\n";
-            const unsigned int CAJAS_APARTADO_5[] = {70, 75, 80, 85, 90};
-            for (unsigned int linea: CAJAS_APARTADO_5) {
-                CajaNido *caja = control.getNido(linea);
+            const unsigned int CAJAS_APARTADO_5[] = {69, 74, 79, 84, 89};
+            for (int i=0; i < 5; i++) {
+                CajaNido *caja = control.getNido(CAJAS_APARTADO_5[i]);
                 if (caja == nullptr) {
-                    cout << "\tCaja de la línea " << linea << " no encontrada" << endl << endl;
+                    cout << "\tCaja de la línea " << CAJAS_APARTADO_5[i]+1 << " no encontrada" << endl << endl;
                     continue;
                 }
-                cout << "\t" << "caja de la línea " << linea << endl;
+                cout << "\t" << "caja de la línea " << CAJAS_APARTADO_5[i]+1 << endl;
                 cout << "\t" << "coordenadas de la caja: ";
                 mostrarCoordenadas(caja->getCoordenadas());
                 cout << endl;
