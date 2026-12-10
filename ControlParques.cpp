@@ -72,7 +72,7 @@ ControlParques::ControlParques(const string &nomFichEspecies, const string &nomF
 		}
 	}
 
-	this->grid = MallaRegular<Arbol*>(x_min, y_min, x_max, y_max, 500);
+	this->grid = MallaRegular<Arbol*>(x_min, y_min, x_max, y_max, 210);
 
 	insertarArbolesMalla();
 
@@ -565,17 +565,17 @@ void ControlParques::borrarArbol(const string &assNum) {
 
 	if( it != this->treeName.end()) {
 		 this->treeName.erase(it);
-		cout << "Arbol " << assNum << " eliminado del multimapa " << endl;
+		//cout << "Arbol " << assNum << " eliminado del multimapa " << endl;
 
 	}
 
 	//eliminamos de tabla hash
 	if(this->arboles.borrar(djb2(assNum.c_str())) ) {
-		cout << "Arbol " << assNum << " eliminado de la tabla hash " << endl;
+		//cout << "Arbol " << assNum << " eliminado de la tabla hash " << endl;
 	}
 
 	if (this->grid.borrar(a->getCoordenadas().getx(), a->getCoordenadas().gety(), a)) {
-		cout << "Arbol "  << assNum << " eliminado de la malla " << endl;
+		//cout << "Arbol "  << assNum << " eliminado de la malla " << endl;
 	}
 
 	Parque *p = a->getParque();

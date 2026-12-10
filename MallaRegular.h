@@ -139,32 +139,35 @@ MallaRegular<T>::MallaRegular(const MallaRegular &orig): xMin(orig.xMin-1), xMax
 template<class T>
 vector<T> *MallaRegular<T>::buscaRadio(float xCentro, float yCentro, float radio) {
     vector<T> *vRango = new vector<T>();
+    float radio2 = radio * radio;
 
     //Maximo rango de la x
-    float rangoXmax = xCentro  +radio;
-    float rangoXmin = xCentro - radio;
+    int rangoXmax = (int)((xCentro + radio - xMin) / tamCasillaX);
+    int rangoXmin = (int)((xCentro - radio - xMin) / tamCasillaX);
 
     //rango maximo de la y
-    float rangoYmax = yCentro + radio;
-    float rangoYmin = yCentro - radio;
+    int rangoYmax = (int)((yCentro + radio - yMin) / tamCasillaY);
+    int rangoYmin = (int)((yCentro - radio - yMin) / tamCasillaY);
 
     //verificamos que los valores no se salgan de la malla
-    if(rangoXmin < this->xMin) rangoXmin = this->xMin;
-    if(rangoXmax > this->xMax) rangoXmax = this->xMax;
-    if(rangoYmax > this->yMax) rangoYmax = this->yMax;
-    if(rangoYmin < this->yMin) rangoYmin = this->yMin;
+    if (rangoXmin < 0) rangoXmin = 0;
+    if (rangoYmin < 0) rangoYmin = 0;
+    if (rangoXmax > nDiv - 1) rangoXmax = nDiv - 1;
+    if (rangoYmax > nDiv - 1) rangoYmax = nDiv - 1;
+
+    UTM centro(xCentro,yCentro);
 
     //recorremos los puntos segun el tam de las casillas
-    for(float i= rangoXmin; i <= rangoXmax; i += tamCasillaX) {
-        for(float j = rangoYmin; j <= rangoYmax; j += tamCasillaY) {
+    for(int i= rangoXmin; i <= rangoXmax; i++) {
+        for(int j = rangoYmin; j <= rangoYmax; j++) {
             //sacamos las casillas dentro del rango
-            Casilla<T> *casilla = obtenerCasilla(i,j);
-            if(casilla && !casilla->puntos.empty()) { //casilla valida
+            Casilla<T> &casilla = malla[i][j];
+            if( !casilla.puntos.empty()) { //casilla valida
                 //recorremos los puntos de la casilla
-                for(typename list<T>::iterator it = casilla->puntos.begin() ; it != casilla->puntos.end(); it++) {
-                    float distancia = UTM(xCentro, yCentro).distancia2( (*it)->getCoordenadas());
+                for(typename list<T>::iterator it = casilla.puntos.begin() ; it != casilla.puntos.end(); ++it) {
+                    float distancia = centro.distancia2( (*it)->getCoordenadas());
 
-                    if(distancia <= radio) {
+                    if(distancia <= radio2) {
                         vRango->push_back(*it);
                     }
                 }
