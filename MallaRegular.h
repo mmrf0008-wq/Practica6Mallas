@@ -134,36 +134,34 @@ MallaRegular<T>::MallaRegular(const MallaRegular &orig): xMin(orig.xMin-1), xMax
  */
 template<class T>
 vector<T> *MallaRegular<T>::buscaRadio(float xCentro, float yCentro, float radio) {
-    std::vector<T> *vRango = new std::vector<T>();
+    vector<T> *vRango = new vector<T>();
 
-    double x_Min,x_Max,y_Min,y_Max,x1,y1;
-    x1=xCentro;
-    y1=yCentro;
-    x_Min=x1-(radio);
-    x_Max=x1+(radio);
-    y_Min=y1-(radio);
-    y_Max=y1+(radio);
-    int t=0;
+    float xMinBus = xCentro - radio;
+    float xMaxBus = xCentro + radio;
+    float yMinBus = yCentro - radio;
+    float yMaxBus = yCentro + radio;
+    float radio2 = radio * radio;
+    UTM centro(xCentro,yCentro);
 
-    for (double j=y_Min; j<=y_Max; j=j+tamCasillaY){
-        for (double i=x_Min; i<=x_Max; i=i+tamCasillaX){
-            typename std::list<T>::iterator it;
-            if (i>=xMin && i<=xMax && j>=yMin && j<=yMax) {
-                Casilla<T> *c1 = obtenerCasilla(i,j);
+    for (float i = xMinBus; i <= xMaxBus; i += tamCasillaX) {
+        for (float j = yMinBus; j <= yMaxBus; j += tamCasillaY) {
+            Casilla<T> *casilla = obtenerCasilla(i,j);
+            if (casilla != nullptr) {
 
-                for (it = c1->puntos.begin(); it != c1->puntos.end(); it++) {
-                    float dist;
-                    dist = (*it)->getCoordenadas().distancia2(UTM(xCentro, yCentro));
-                    if (dist <= radio) {
-                        t++;
-                        vRango->push_back(*it);
+                typename list<T>::iterator iterador;
+
+                for (iterador = casilla->puntos.begin(); iterador != casilla->puntos.end(); ++iterador) {
+                    float distancia = centro.distancia2((*iterador)->getCoordenadas());
+
+                    if (distancia <= radio2) {
+                        vRango->push_back(*iterador);
                     }
                 }
             }
         }
     }
-    return vRango;
 
+    return vRango;
 }
 
 

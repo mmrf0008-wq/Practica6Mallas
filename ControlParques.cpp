@@ -597,7 +597,7 @@ Arbol * ControlParques::buscarArbolCercano(CajaNido &caja, const float &distanci
 	Arbol *arbol = nullptr;
 	if(!encontrados->empty() ) {
 		 arbol = (*encontrados)[0]; //arbol que se encuentre a menor distancia
-		float d_minima = INT_MAX;
+		float d_minima = (*encontrados)[0]->getCoordenadas().distancia2(caja.getCoordenadas());
 		float d=0;
 		for(int i =1; i < encontrados->size(); i++ ) {
 			d = (*encontrados)[i]->getCoordenadas().distancia2(caja.getCoordenadas());
