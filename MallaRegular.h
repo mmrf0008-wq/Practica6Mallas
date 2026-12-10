@@ -20,12 +20,13 @@ private:
     float tamCasillaX; //tam real de cada casilla
     float tamCasillaY;
     int nDiv;
+    int tamLog;
 
     vector<vector<Casilla<T> > > malla;
     Casilla<T> *obtenerCasilla(float x, float y);
 public:
     MallaRegular();
-    MallaRegular(float aXMin, float aYMin, float aXMax, float aYMax, int nDiv);
+    MallaRegular(float aXMin, float aYMin, float aXMax, float aYMax, int nDiv=500);
     MallaRegular(const MallaRegular &orig);
     ~MallaRegular();
 
@@ -72,7 +73,7 @@ void MallaRegular<T>::insertar(float x, float y, const T& dato){
     if (!casilla || casilla->puntos.size() > 500) {
         throw out_of_range("[MallaRegular::insertar]: La casilla ya está completa o no existe");
     }
-
+    this->tamLog++;
     casilla->insertar(dato);
 }
 
@@ -99,24 +100,8 @@ unsigned int MallaRegular<T>::maxElementosPorCelda() {
 
 template<class T>
 float MallaRegular<T>::promedioElementosPorCelda() {    //Se puede utilizar para comprobar si en cada casilla hay menos de 500 arboles
-    float contador=0.0;
-
-    //calculamos cuantas columnas y filas tiene la malla
-    float nDivX = (this->xMax - this->xMin ) / this->tamCasillaX;
-    float nDivY = (this->yMax - this->yMin) / this->tamCasillaY;
-    float totalCasillas = nDivX * nDivY;
-
-    Casilla<T> *c;
-
-    for (float i = this->yMin ; i <= this->yMax; i = i + tamCasillaY) {
-        for(float j = this->xMin; j <= this->xMax; j = j + tamCasillaX) {
-            c= obtenerCasilla(j,i);
-            if(c && c->puntos.size() > 0) {
-                contador++;
-            }
-        }
-    }
-    return ( contador / totalCasillas);
+    float a = ((float)this->tamLog / (float)(nDiv*nDiv));
+    return a;
 }
 
 template<class T>
@@ -139,35 +124,32 @@ MallaRegular<T>::MallaRegular(const MallaRegular &orig): xMin(orig.xMin-1), xMax
 template<class T>
 vector<T> *MallaRegular<T>::buscaRadio(float xCentro, float yCentro, float radio) {
     vector<T> *vRango = new vector<T>();
-    float radio2 = radio * radio;
 
     //Maximo rango de la x
-    int rangoXmax = (int)((xCentro + radio - xMin) / tamCasillaX);
-    int rangoXmin = (int)((xCentro - radio - xMin) / tamCasillaX);
+    float rangoXmax = xCentro  +radio;
+    float rangoXmin = xCentro - radio;
 
     //rango maximo de la y
-    int rangoYmax = (int)((yCentro + radio - yMin) / tamCasillaY);
-    int rangoYmin = (int)((yCentro - radio - yMin) / tamCasillaY);
+    float rangoYmax = yCentro + radio;
+    float rangoYmin = yCentro - radio;
 
     //verificamos que los valores no se salgan de la malla
-    if (rangoXmin < 0) rangoXmin = 0;
-    if (rangoYmin < 0) rangoYmin = 0;
-    if (rangoXmax > nDiv - 1) rangoXmax = nDiv - 1;
-    if (rangoYmax > nDiv - 1) rangoYmax = nDiv - 1;
-
-    UTM centro(xCentro,yCentro);
+    if(rangoXmin <= this->xMin) rangoXmin = this->xMin;
+    if(rangoXmax > this->xMax) rangoXmax = this->xMax;
+    if(rangoYmax > this->yMax) rangoYmax = this->yMax;
+    if(rangoYmin < this->yMin) rangoYmin = this->yMin;
 
     //recorremos los puntos segun el tam de las casillas
-    for(int i= rangoXmin; i <= rangoXmax; i++) {
-        for(int j = rangoYmin; j <= rangoYmax; j++) {
+    for(float i= rangoXmin; i <= rangoXmax; i += tamCasillaX) {
+        for(float j = rangoYmin; j <= rangoYmax; j += tamCasillaY) {
             //sacamos las casillas dentro del rango
-            Casilla<T> &casilla = malla[i][j];
-            if( !casilla.puntos.empty()) { //casilla valida
+            Casilla<T> *casilla = obtenerCasilla(i,j);
+            if(casilla && !casilla->puntos.empty()) { //casilla valida
                 //recorremos los puntos de la casilla
-                for(typename list<T>::iterator it = casilla.puntos.begin() ; it != casilla.puntos.end(); ++it) {
-                    float distancia = centro.distancia2( (*it)->getCoordenadas());
+                for(typename list<T>::iterator it = casilla->puntos.begin() ; it != casilla->puntos.end(); it++) {
+                    float distancia = UTM(xCentro, yCentro).distancia2( (*it)->getCoordenadas());
 
-                    if(distancia <= radio2) {
+                    if(distancia <= radio) {
                         vRango->push_back(*it);
                     }
                 }

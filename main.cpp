@@ -28,8 +28,8 @@ void mostrarCoordenadas(const UTM &coord) {
  * @brief Muestra el antes y el después de los 10 primeros árboles de crecimientoEspecie()
  * @param antes copia de los árboles con sus datos antes del cambio
  */
-/*void mostrarCrecimiento(ControlParques &control, const string &nbreComun, const vector<Arbol> &antes) {
-    cout << "\t" << nbreComun << ": " << antes.size() << " ejemplares actualizados" << endl;
+void mostrarCrecimiento(ControlParques &control, const string &nbreComun, const vector<Arbol> &antes) {
+  /*  cout << "\t" << nbreComun << ": " << antes.size() << " ejemplares actualizados" << endl;
     cout << fixed << setprecision(2);
     for (size_t i = 0; i < antes.size() && i < 10; ++i) {
         Arbol viejo = antes[i];
@@ -38,8 +38,8 @@ void mostrarCoordenadas(const UTM &coord) {
                 << "   altura: " << viejo.get_altura() << " -> " << nuevo->get_altura()
                 << "   perímetro: " << viejo.getPerimetro() << " -> " << nuevo->getPerimetro() << endl;
     }
-    cout << defaultfloat << setprecision(6);
-}*/
+    cout << defaultfloat << setprecision(6);*/
+}
 
 void programaPrueba1(ControlParques &control) {
 
@@ -223,7 +223,7 @@ int main() {
 
         //Ejercicio de parejas
         {
-         /*   cout << "\nEJERCICIO DE PAREJAS" << endl;
+           /* cout << "\nEJERCICIO DE PAREJAS" << endl;
             const string RETIRO = "JARDINES DEL BUEN RETIRO";
 
             cout << "APARTADO 1: CRECIMIENTO DE LOS ÁRBOLES DEL RETIRO" << endl;
@@ -248,7 +248,7 @@ int main() {
                 cout << "\tEspecies distintas entre ellos: " << control.contarEspeciesArboles(alrededor) << endl;
             }
 
-            std::cout << "\nAPARTADO VOLUNTARIO: DIBUJAR LA MALLA EN UNA IMAGEN" << std::endl;
+           /* std::cout << "\nAPARTADO VOLUNTARIO: DIBUJAR LA MALLA EN UNA IMAGEN" << std::endl;
             control.dibujarMalla();*/
         }
     } catch (const exception &error) {
