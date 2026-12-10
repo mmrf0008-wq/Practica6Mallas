@@ -46,11 +46,20 @@ void programaPrueba1(ControlParques &control) {
     cout << "Programa de prueba 1" << endl;
 
     cout << "************Metrica de la malla************" << endl;
+    cout << "Max x : " << control.getGrid().get_x_max() << endl;
+    cout << "Min x: "  <<control.getGrid().get_x_min() << endl;
+    cout << "Max y: "  <<control.getGrid().get_y_max() << endl;
+    cout << "Min y: "  <<control.getGrid().get_y_min() << endl;
 
     cout << "Promedio de elementos por celda " << control.getGrid().promedioElementosPorCelda() << endl;
     cout << "Maximo de elementos por celda " << control.getGrid().maxElementosPorCelda() << endl;
 
     cout << "************************************************" << endl;
+
+    cout << "Total especies leidas "<<  control.getVariantes().size() << endl;
+    cout << "Total arboles leidos " << control.getTamTreeName() << endl;
+    cout << "Total parques leidos " << control.getparques().size() << endl;
+    cout << "Total nidos leidos " << control.getTamNidos() << endl;
 }
 
 int main() {

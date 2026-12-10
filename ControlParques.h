@@ -72,6 +72,7 @@ public:
     unsigned int getTamTabla();
     void insertaArbol(const Arbol &ar);
 
+
     void asginarNidosArboles();
     CajaNido* getNido(const CajaNido &caja );
     CajaNido* getNido(int i);

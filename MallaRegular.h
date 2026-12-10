@@ -38,6 +38,10 @@ public:
     unsigned int maxElementosPorCelda();
     float promedioElementosPorCelda();
 
+    float get_x_min() const {return xMin;}
+    float get_x_max() const {return xMax;}
+    float get_y_min() const {return yMin;}
+    float get_y_max() const {return yMax;}
 };
 
 template<typename T>
@@ -136,25 +140,32 @@ template<class T>
 vector<T> *MallaRegular<T>::buscaRadio(float xCentro, float yCentro, float radio) {
     vector<T> *vRango = new vector<T>();
 
-    float xMinBus = xCentro - radio;
-    float xMaxBus = xCentro + radio;
-    float yMinBus = yCentro - radio;
-    float yMaxBus = yCentro + radio;
-    float radio2 = radio * radio;
-    UTM centro(xCentro,yCentro);
+    //Maximo rango de la x
+    float rangoXmax = xCentro  +radio;
+    float rangoXmin = xCentro - radio;
 
-    for (float i = xMinBus; i <= xMaxBus; i += tamCasillaX) {
-        for (float j = yMinBus; j <= yMaxBus; j += tamCasillaY) {
+    //rango maximo de la y
+    float rangoYmax = yCentro + radio;
+    float rangoYmin = yCentro - radio;
+
+    //verificamos que los valores no se salgan de la malla
+    if(rangoXmin < this->xMin) rangoXmin = this->xMin;
+    if(rangoXmax > this->xMax) rangoXmax = this->xMax;
+    if(rangoYmax > this->yMax) rangoYmax = this->yMax;
+    if(rangoYmin < this->yMin) rangoYmin = this->yMin;
+
+    //recorremos los puntos segun el tam de las casillas
+    for(float i= rangoXmin; i <= rangoXmax; i += tamCasillaX) {
+        for(float j = rangoYmin; j <= rangoYmax; j += tamCasillaY) {
+            //sacamos las casillas dentro del rango
             Casilla<T> *casilla = obtenerCasilla(i,j);
-            if (casilla != nullptr) {
+            if(casilla && !casilla->puntos.empty()) { //casilla valida
+                //recorremos los puntos de la casilla
+                for(typename list<T>::iterator it = casilla->puntos.begin() ; it != casilla->puntos.end(); it++) {
+                    float distancia = UTM(xCentro, yCentro).distancia2( (*it)->getCoordenadas());
 
-                typename list<T>::iterator iterador;
-
-                for (iterador = casilla->puntos.begin(); iterador != casilla->puntos.end(); ++iterador) {
-                    float distancia = centro.distancia2((*iterador)->getCoordenadas());
-
-                    if (distancia <= radio2) {
-                        vRango->push_back(*iterador);
+                    if(distancia <= radio) {
+                        vRango->push_back(*it);
                     }
                 }
             }

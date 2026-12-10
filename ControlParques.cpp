@@ -595,7 +595,7 @@ Arbol * ControlParques::buscarArbolCercano(CajaNido &caja, const float &distanci
 	//vector con los arboles que se encuentra a 10mts
 	vector<Arbol*> *encontrados = this->grid.buscaRadio(caja.getCoordenadas().getx(), caja.getCoordenadas().gety(), distancia);
 	Arbol *arbol = nullptr;
-	if(!encontrados->empty() ) {
+	if(!encontrados->empty()){
 		 arbol = (*encontrados)[0]; //arbol que se encuentre a menor distancia
 		float d_minima = (*encontrados)[0]->getCoordenadas().distancia2(caja.getCoordenadas());
 		float d=0;
