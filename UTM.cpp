@@ -65,7 +65,7 @@ float UTM::gety() const {
  * @return Distancia al cuadrado (dx² + dy²) entre ambas coordenadas.
  */
 float UTM::distancia2(const UTM &otra) {
-    float dx = this->x -otra.x;
+    float dx = this->x - otra.x;
     float dy = this->y - otra.y;
     return (dx * dx) + (dy * dy);
 }

@@ -196,7 +196,7 @@ vector<T> *MallaRegular<T>::buscaRadio(float xCentro, float yCentro, float radio
     float rangoYmin = yCentro - radio;
 
     //verificamos que los valores no se salgan de la malla
-    if(rangoXmin <= this->xMin) rangoXmin = this->xMin;
+    if(rangoXmin < this->xMin) rangoXmin = this->xMin;
     if(rangoXmax > this->xMax) rangoXmax = this->xMax;
     if(rangoYmax > this->yMax) rangoYmax = this->yMax;
     if(rangoYmin < this->yMin) rangoYmin = this->yMin;
