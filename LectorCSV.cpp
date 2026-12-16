@@ -251,6 +251,15 @@ Especie *LectorCSV::buscaEspecie(const string &cod, map<string, Especie> &especi
 
 }
 
+//devuelve 0 si el campo esta vacio o no es un numero
+static int aEntero(const string &campo) {
+    try {
+        return std::stoi(campo);
+    } catch (const std::exception &) {
+        return 0;
+    }
+}
+
 /**
  * @brief Parsea una línea de texto en formato CSV (separada por ';') y construye un objeto Arbol.
  *
@@ -283,12 +292,16 @@ Arbol LectorCSV::leerArbol_csv(const string &linea, map<string, Especie> &especi
 
     Especie *e = buscaEspecie(campos[8], especies);
 
+    if (!e) {
+        throw std::runtime_error("Especie no encontrada");
+    }
+
     Arbol a (
          campos[0],
-         std::stoi(campos[1]),
-         std::stoi(campos[2]),
+         aEntero(campos[1]),
+         aEntero(campos[2]),
          campos[3],
-         std::stoi(campos[4]),
+         aEntero(campos[4]),
          campos[5],
          UTM(std::stod(campos[6]),
          std::stod(campos[7])),
@@ -373,7 +386,12 @@ bool  LectorCSV::cargosArbol(ThashArbol & arboles, const std::string &rutaFicher
         if (linea.empty())
             continue;
 
-        Arbol arbol = leerArbol_csv(linea, especies);
+        Arbol arbol;
+        try {
+            arbol = leerArbol_csv(linea, especies);
+        } catch (const std::exception &) {
+            continue; //linea con datos mal, la saltamos
+        }
 
         Arbol *a = new Arbol(arbol);
         bool ligado = false;

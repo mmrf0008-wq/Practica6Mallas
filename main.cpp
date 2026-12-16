@@ -16,7 +16,7 @@ using namespace std;
 //Rutas de los archivos
 const string RUTA_ESPECIES = "./data/arbolado-especies.csv";
 const string RUTA_PARQUES = "./data/parques.csv";
-const string RUTA_ARBOLES = "./data/arboladoMadrid.csv";
+const string RUTA_ARBOLES = "./data/arbolado-ciudad.csv";
 const string RUTA_CAJAS_NIDO = "./data/cajas-nido.csv";
 
 void mostrarCoordenadas(const UTM &coord) {
@@ -248,8 +248,8 @@ int main() {
                 cout << "\tEspecies distintas entre ellos: " << control.contarEspeciesArboles(alrededor) << endl;
             }
 
-           /* std::cout << "\nAPARTADO VOLUNTARIO: DIBUJAR LA MALLA EN UNA IMAGEN" << std::endl;
-            control.dibujarMalla();*/
+            std::cout << "\nAPARTADO VOLUNTARIO: DIBUJAR LA MALLA EN UNA IMAGEN" << std::endl;
+            control.dibujarMalla();
         }
     } catch (const exception &error) {
         cerr << "\nError: " << error.what() << '\n';

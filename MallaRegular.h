@@ -188,7 +188,7 @@ vector<T> *MallaRegular<T>::buscaRadio(float xCentro, float yCentro, float radio
     vector<T> *vRango = new vector<T>();
 
     //Maximo rango de la x
-    float rangoXmax = xCentro  +radio;
+    float rangoXmax = xCentro + radio;
     float rangoXmin = xCentro - radio;
 
     //rango maximo de la y
@@ -201,17 +201,27 @@ vector<T> *MallaRegular<T>::buscaRadio(float xCentro, float yCentro, float radio
     if(rangoYmax > this->yMax) rangoYmax = this->yMax;
     if(rangoYmin < this->yMin) rangoYmin = this->yMin;
 
-    //recorremos los puntos segun el tam de las casillas
-    for(float i= rangoXmin; i <= rangoXmax; i += tamCasillaX) {
-        for(float j = rangoYmin; j <= rangoYmax; j += tamCasillaY) {
+    //pasamos el rango a indices de casilla
+    int iMin = (rangoXmin - xMin) / tamCasillaX;
+    int iMax = (rangoXmax - xMin) / tamCasillaX;
+    int jMin = (rangoYmin - yMin) / tamCasillaY;
+    int jMax = (rangoYmax - yMin) / tamCasillaY;
+
+    //en el borde superior el indice se saldria de la malla
+    if(iMax > nDiv - 1) iMax = nDiv - 1;
+    if(jMax > nDiv - 1) jMax = nDiv - 1;
+
+    //recorremos todas las casillas del rango
+    for(int i = iMin; i <= iMax; i++) {
+        for(int j = jMin; j <= jMax; j++) {
             //sacamos las casillas dentro del rango
-            Casilla<T> *casilla = obtenerCasilla(i,j);
-            if(casilla && !casilla->puntos.empty()) { //casilla valida
+            Casilla<T> *casilla = &malla[i][j];
+            if(!casilla->puntos.empty()) { //casilla valida
                 //recorremos los puntos de la casilla
                 for(typename list<T>::iterator it = casilla->puntos.begin() ; it != casilla->puntos.end(); it++) {
                     float distancia = UTM(xCentro, yCentro).distancia2( (*it)->getCoordenadas());
 
-                    if(distancia <= radio) {
+                    if(distancia <= radio * radio) {
                         vRango->push_back(*it);
                     }
                 }

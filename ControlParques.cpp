@@ -7,7 +7,7 @@
 #include <cmath>
 #include <ranges>
 #include <set>
-
+#include "img/img.h"
 #include "LectorCSV.h"
 
 /**
@@ -37,7 +37,7 @@ ControlParques::ControlParques(const string &nomFichEspecies, const string &nomF
 	if(!LectorCSV::cargarParques(this->parques, nomFichParques)) {
 		throw std::runtime_error("[ControlParques:cargaParques]: error al abrir fichero ");
 	}
-	this->arboles = ThashArbol(134449, factorCarga); //ESTABLECEMOS EL FACTOR CARTA Y LA CANT DE ELEMENTOS
+	this->arboles = ThashArbol(800000, factorCarga); //ESTABLECEMOS EL FACTOR CARTA Y LA CANT DE ELEMENTOS
 
 	cout << "cargados los parques" << endl;
 	if(!a.cargosArbol(this->arboles, nomFicheroArboles, this->parques, this->variantes,treeName)) { // lectura de arboles y ligue entre arbol y parque
@@ -72,7 +72,7 @@ ControlParques::ControlParques(const string &nomFichEspecies, const string &nomF
 		}
 	}
 
-	this->grid = MallaRegular<Arbol*>(x_min, y_min, x_max, y_max, 210);
+	this->grid = MallaRegular<Arbol*>(x_min, y_min, x_max, y_max, 315);
 
 	insertarArbolesMalla();
 
@@ -520,7 +520,7 @@ void ControlParques::asginarNidosArboles() {
 
 	Arbol *arbol_mascercano= nullptr;
 	for(int i =0; i < this->nidos.size(); i++) {
-		arbol_mascercano = this->buscarArbolCercano(this->nidos[i], 100);
+		arbol_mascercano = this->buscarArbolCercano(this->nidos[i], 10);
 
 		nidos[i].setArbol(arbol_mascercano);
 	}
@@ -660,20 +660,30 @@ vector<Arbol *> *ControlParques::buscarArbolesRadio(const float &radio, const Ar
  * @param envergadura Factor divisor para actualizar el perímetro de los árboles.
  * @return vector<Arbol*>* Vector dinámico con los punteros a los árboles modificados.
  */
-vector<Arbol *> *ControlParques::crecimientoEspecie(const string &nombreParque, const string &nombreComun, float altura,
-                                                    float envergadura) {
-	vector<Arbol*> *encontrados= new vector<Arbol*>();
+vector<Arbol *> *ControlParques::crecimientoEspecie(const string &nombreParque, const string &nombreComun,
+													float altura, float envergadura) {
+	vector<Arbol*> *antes = new vector<Arbol*>();
 	Parque *parque = buscarParque(nombreParque);
+
 	if (parque) {
 		for (int i = 0; i < parque->get_contenedor().size(); i++) {
-			if (parque->get_contenedor()[i]->getEspecie()->get_nombre_comun() == nombreComun) {
-				parque->get_contenedor()[i]->setAltura(parque->get_contenedor()[i]->getAltura() / altura);
-				parque->get_contenedor()[i]->setPerimetro(parque->get_contenedor()[i]->getPerimetro() / envergadura);
-				encontrados->push_back(parque->get_contenedor()[i]);
+			Arbol *arbol = parque->get_contenedor()[i];
+			if (arbol->getEspecie()->get_nombre_comun() == nombreComun) {
+				antes->push_back(new Arbol(*arbol)); //copia antes del cambio
+
+				arbol->setAltura(arbol->getAltura() * (1 + altura / 100));
+				arbol->setPerimetro(arbol->getPerimetro() * (1 + envergadura / 100));
+
+				//actualizamos tambien el de la tabla hash
+				Arbol *enTabla = buscarArbol(arbol->getAssetNum());
+				if (enTabla) {
+					enTabla->setAltura(arbol->getAltura());
+					enTabla->setPerimetro(arbol->getPerimetro());
+				}
 			}
 		}
 	}
-	return encontrados;
+	return antes;
 }
 
 /**
@@ -683,6 +693,9 @@ vector<Arbol *> *ControlParques::crecimientoEspecie(const string &nombreParque, 
  */
 Arbol* ControlParques::arbolMasAltoParque(const string &nombreParque) {
 	Parque *parque = buscarParque(nombreParque);
+	if (!parque) {
+		return nullptr;
+	}
 	Arbol *arbol = parque->arbolMasAlto();
 	return arbol;
 }
@@ -724,5 +737,39 @@ unsigned int ControlParques::contarEspeciesArboles(const vector<Arbol *> &arbole
 
 }
 
+void ControlParques::dibujarMalla() {
+	const int TAM = 600;
+	RGBColor blanco(255, 255, 255);
+	Img img(TAM, TAM, blanco);
+
+	float xMin = grid.get_x_min();
+	float yMin = grid.get_y_min();
+	float pixelPorMetroX = (TAM - 1) / (grid.get_x_max() - xMin);
+	float pixelPorMetroY = (TAM - 1) / (grid.get_y_max() - yMin);
+
+	//arboles en verde
+	for (multimap<string, Arbol*>::iterator it = treeName.begin(); it != treeName.end(); it++) {
+		UTM c = it->second->getCoordenadas();
+		int x = (c.getx() - xMin) * pixelPorMetroX;
+		int y = TAM - 1 - (c.gety() - yMin) * pixelPorMetroY; //la Y va invertida
+		img.pintarPixel(x, y, 0, 100, 0);
+	}
+
+	//cajas nido en rojo, mas grandes y encima de los arboles
+	for (int i = 0; i < nidos.size(); i++) {
+		UTM c = nidos[i].getCoordenadas();
+		int x = (c.getx() - xMin) * pixelPorMetroX;
+		int y = TAM - 1 - (c.gety() - yMin) * pixelPorMetroY;
+		//alguna caja puede caer fuera de la zona de los arboles
+		if (x >= 0 && x < TAM - 3 && y >= 0 && y < TAM - 3) {
+			img.pintarPixelGrande(x, y, 165, 75, 0);
+			img.pintarPixelGrande(x + 2, y, 165, 75, 0);
+			img.pintarPixelGrande(x, y + 2, 165, 75, 0);
+			img.pintarPixelGrande(x + 2, y + 2, 165, 75, 0);
+		}
+	}
+
+	img.guardar("mapa.ppm");
+}
 
 

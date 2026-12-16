@@ -1,12 +1,11 @@
 cmake_minimum_required(VERSION 3.29)
+cmake_minimum_required(VERSION 3.29)
 project(Practica6Mallas)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(Practica6Mallas main.cpp
-        MallaRegular.h
-        Casilla.h
-        ControlParques.h
+add_executable(Practica6Mallas
+        main.cpp
         CajaNido.cpp
         ControlParques.cpp
         UTM.cpp
@@ -14,4 +13,6 @@ add_executable(Practica6Mallas main.cpp
         Parque.cpp
         LectorCSV.cpp
         Especie.cpp
-        Arbol.cpp)
+        Arbol.cpp
+        img/img.cpp
+)

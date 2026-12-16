@@ -98,6 +98,10 @@ public:
     Arbol *arbolMasAltoParque(const string &nombreParque);
     vector<Arbol *> arbolesAlrededor(Arbol *centro, float radio);
     unsigned int contarEspeciesArboles(const vector<Arbol*> &arboles);
+
+    //Practica Voluntaria
+    void dibujarMalla();
+
 };
 
 
