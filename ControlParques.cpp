@@ -736,7 +736,23 @@ unsigned int ControlParques::contarEspeciesArboles(const vector<Arbol *> &arbole
 	return   especies.size(); //dado que el conjunto solo tiene especies distintas sacamos el tam
 
 }
-
+/**
+ * @brief Dibuja una malla o mapa representativo del parque y lo guarda como una imagen PPM.
+ *
+ * Este método genera una imagen de 600x600 píxeles con fondo blanco, mapeando las
+ * coordenadas UTM reales del sistema a coordenadas de píxeles en la pantalla.
+ *
+ * Durante el proceso:
+ * - Los árboles almacenados en `treeName` se dibujan como píxeles de color verde.
+ * - Las cajas nido almacenadas en `nidos` se dibujan como grupos de píxeles más grandes
+ *   y de color rojo (siempre que se encuentren dentro de los límites de la imagen).
+ *
+ * Una vez procesados todos los elementos, la imagen resultante se almacena en el disco
+ * con el nombre por defecto "mapa.ppm".
+ *
+ * @note Este método hace uso de los límites obtenidos de `grid` para realizar la escala
+ *       adecuada entre metros y píxeles.
+ */
 void ControlParques::dibujarMalla() {
 	const int TAM = 600;
 	RGBColor blanco(255, 255, 255);
